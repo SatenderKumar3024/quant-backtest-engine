@@ -53,3 +53,7 @@ Do not treat planned paths as existing imports. No runtime execution is inferred
 |---|---|---|
 | [ingestion.py](../src/quant_backtest/ingestion.py) | Strict CSV parser, source-byte hash, provenance | Invalid input or file error |
 | [test_ingestion.py](../tests/unit/test_ingestion.py) | Round-trip input and rejection assertions | CI failure |
+
+## M1c branch increment (pending CI)
+
+`src/quant_backtest/parquet.py` uses DuckDB for strict typed local Parquet input and non-overwriting output. `tests/unit/test_parquet.py` adds round-trip and rejection tests. CSV main CI 49154253978 passed. Parquet tests and provenance persistence remain open.

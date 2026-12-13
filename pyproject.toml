@@ -9,7 +9,7 @@ description = "Event-driven quantitative research framework with an initial focu
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 license = "MIT"
-dependencies = ["typer>=0.26,<0.30"]
+dependencies = ["typer>=0.26,<0.30", "duckdb>=1.4,<2"]
 
 [project.scripts]
 quant-backtest = "quant_backtest.cli:main"

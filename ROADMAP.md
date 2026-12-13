@@ -5,7 +5,7 @@ Release gates, not calendar promises.
 | Milestone | Deliverable and gate |
 |---|---|
 | M0 | Charter, package, actual lock, Python 3.12 checks and remote CI (accepted: main CI 49122500130) |
-| M1 | Deterministic synthetic bars, CSV/Parquet, UTC validation, provenance and storage (synthetic API increment; CSV/Parquet pending) |
+| M1 | Deterministic synthetic bars, CSV/Parquet, UTC validation, provenance and storage (synthetic and CSV verified; Parquet pending acceptance) |
 | M2 | Immutable events, deterministic queue, causal simulation |
 | M3 | Orders, spread/slippage/commission, signed accounting and collateral tests |
 | M4 | Buy-and-hold, moving average, Donchian and mean reversion |
@@ -18,3 +18,5 @@ v0.1.0: verified single-instrument simulation, benchmark and strategy, metrics, 
 Never tag or publish a release without acceptance evidence. Private development until explicit public authorization.
 
 M1a main CI 49140841274 passed. M1b CSV ingestion and byte provenance submitted; Parquet and storage acceptance remain open.
+
+M1b main CI 49154253978 passed. M1c branch introduces Parquet read/write; genuine lock, tests and persistent provenance remain gates.

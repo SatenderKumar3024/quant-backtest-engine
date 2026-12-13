@@ -31,3 +31,7 @@ PR #4 CI run 49128665726 failed only at the Ruff format gate in tests/unit/test_
 ## M1b CSV ingestion — 2026-12-14
 
 Main cc116009 passed CI 49140841274; no open PRs at inspection. Added strict CSV adapter and tests, source-byte SHA-256 and explicit caller provenance. Architecture: separate adapter; data: reject malformed/unsorted bars; runtime: completed UTC timestamps; DevOps: no dependency changes; risk: declarations do not prove rights. Manager: CI before merge; Parquet remains open. No local execution claimed.
+
+## M1c Parquet adapter — 2026-12-14
+
+Main ee4a578 CI 49154253978 completed successfully; no open PRs. Added DuckDB typed Parquet read/write and round-trip tests. Architecture isolates adapter; data review checks schema and ordering; runtime review preserves UTC completion; DevOps uses temporary branch-only resolver, normal CI unchanged; risk review notes caller-managed original provenance and no external data. Manager gate: recover genuine lock, remove temporary workflow, verify locked CI, expand negative tests and persistent provenance before M1 acceptance. No tests claimed yet.

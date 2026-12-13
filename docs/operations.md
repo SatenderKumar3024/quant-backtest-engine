@@ -82,3 +82,7 @@ Invalid OHLC → reject dataset; unavailable causal history → no signal; rejec
 ## 4. Security and operations boundaries
 
 No API keys or external accounts are required for current CLI operation. The Git ignore configuration excludes environment secrets, selected key types, raw/processed data and generated experiment manifests; it is not a comprehensive secret scanner. Keep the repository private unless explicitly authorized. No live trading, deployed service, database backups or broker recovery are implemented. Before market-data adapters, verify provider rights and avoid committing credentials or restricted datasets.
+
+## M1c branch increment (pending CI)
+
+Temporary branch-only resolver generates actual uv.lock and uploads it; existing locked CI remains unchanged. Remove temporary workflow before merge.

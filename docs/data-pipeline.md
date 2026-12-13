@@ -94,7 +94,7 @@ flowchart LR
 
 `generate_bars` returns a tuple of immutable bars with completion timestamps, seed, synthetic source label, symbol and units. Prices use a fictional bounded multiplicative random walk starting at 2000; not calibrated to gold or trading sessions. Reproducibility is scoped to the same generator version and runtime. CSV/Parquet, quote schema and dataset checksums remain pending.
 
-## 6. M1b CSV adapter — branch implementation, CI pending
+## 6. M1b CSV adapter — verified main
 
 ```mermaid
 flowchart TD
@@ -107,4 +107,18 @@ flowchart TD
  P[Caller source and rights declaration] --> D
 ```
 
-Exact header: timestamp,open,high,low,close. Timestamps denote completion; UTC offset zero required. Input order is preserved, not silently sorted. Caller must explicitly declare source, rights and synthetic status; declarations are not license verification. SHA-256 identifies original bytes, not canonical observations. Parquet remains planned.
+Exact header: timestamp,open,high,low,close. Timestamps denote completion; UTC offset zero required. Input order is preserved, not silently sorted. Caller must explicitly declare source, rights and synthetic status; declarations are not license verification. SHA-256 identifies original bytes, not canonical observations. Parquet branch pending acceptance.
+
+## 7. M1c Parquet adapter (branch, unverified)
+
+```mermaid
+flowchart TD
+ A[Local Parquet bytes] --> B[Snapshot and SHA-256]
+ B --> C{DuckDB schema and Bar validation}
+ C -->|Invalid| X[Reject]
+ C -->|Valid| D[ImportedDataset]
+ D --> E[Temporary Parquet output]
+ E --> F[Publish without overwrite]
+```
+
+Exact columns: UTC-aware timestamp and four DOUBLE prices. Source and rights are caller declarations; the new file hash is distinct from the original. Original provenance persistence is not implemented yet. Local filesystem must support hard links. No broker connection.

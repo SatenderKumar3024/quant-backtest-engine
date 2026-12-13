@@ -105,7 +105,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 | Milestone | Capability | Status at inspected baseline |
 |---|---|---|
 | M0 | CLI, packaging, diagnostics, CI | Accepted |
-| M1 | Data schemas, synthetic data, ingestion | Synthetic API added; CSV/Parquet pending |
+| M1 | Data schemas, synthetic data, ingestion | Synthetic and CSV verified; Parquet branch pending |
 | M2 | Event engine and causal timing | Planned |
 | M3 | Execution, accounting and risk | Planned |
 | M4 | Benchmark and trading strategies | Planned |
@@ -553,4 +553,8 @@ See [data pipeline](docs/data-pipeline.md) for the new immutable bar and generat
 
 ## M1b — CSV ingestion
 
-The proposed branch adds strict local UTF-8 CSV ingestion with SHA-256 source-byte identity and explicit caller-declared rights and synthetic status. See [data pipeline](docs/data-pipeline.md). CI pending; Parquet remains planned.
+Main includes strict local UTF-8 CSV ingestion with SHA-256 source-byte identity and explicit caller-declared rights and synthetic status. See [data pipeline](docs/data-pipeline.md). Main CI 49154253978 passed. Parquet branch pending.
+
+## M1c — Parquet storage (branch, not accepted)
+
+DuckDB-backed local Parquet read/write, strict typed schema and source-byte identity. Original provenance remains caller-managed; persistent provenance manifest and expanded negative tests remain open. A temporary branch-only resolver obtains the real updated lock; normal CI remains locked-only.
