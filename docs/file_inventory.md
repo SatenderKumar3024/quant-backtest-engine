@@ -46,3 +46,10 @@ Do not treat planned paths as existing imports. No runtime execution is inferred
 |---|---|---|---|
 | [data.py](../src/quant_backtest/data.py) | Seed, UTC start, count, interval | Generate and validate immutable OHLC | SyntheticDataset or ValueError |
 | [test_data.py](../tests/unit/test_data.py) | Seeds and invalid cases | Invariant assertions | Test results pending CI |
+
+## M1b additions (CI pending)
+
+| File | Responsibility | Failure |
+|---|---|---|
+| [ingestion.py](../src/quant_backtest/ingestion.py) | Strict CSV parser, source-byte hash, provenance | Invalid input or file error |
+| [test_ingestion.py](../tests/unit/test_ingestion.py) | Round-trip input and rejection assertions | CI failure |
