@@ -10,7 +10,7 @@
 
 ## Visual navigation — click to explore
 
-[Mathematical models](#mathematical-models--proposed) · [Worked example](#worked-example) · [Statistical validation](#statistical-validation--proposed) · [Quickstart](#quickstart)
+[Four runtime views](#how-the-proposed-engine-works) · [Mathematical models](#mathematical-models--proposed) · [Worked example](#worked-example) · [Statistical validation](#statistical-validation--proposed) · [Quickstart](#quickstart)
 
 [![Confirmed runtime: terminal, Typer CLI, version and doctor, terminal output](docs/assets/current-runtime.svg)](docs/runtime-execution.md#1-actual-cli-journey--confirmed)
 
@@ -118,32 +118,164 @@ The [first observed CI run](https://github.com/SatenderKumar3024/quant-backtest-
 
 ## How the proposed engine works
 
-The market feed exposes observations in chronological order. At each event, previously queued eligible orders are processed, the portfolio is marked, and the strategy receives only available market history and current state. New orders are checked for risk and queued for a later eligible event.
+The original single sequence diagram is expanded into four focused views, from loading market observations to reproducible research evidence. **All four describe the proposed M1–M6 financial engine, not the current executable CLI.**
+
+| View | Main question | Detailed specification |
+|---|---|---|
+| 01 · Data and clock | When does information become available? | [Data preparation](docs/engine-runtime-design.md#1-data-preparation-and-chronological-event-clock) |
+| 02 · Decision and risk | How does a signal become a pending order? | [Signal and risk](docs/engine-runtime-design.md#2-signal-generation-and-risk-approval) |
+| 03 · Execution and ledger | How do fills change equity and feed the next decision? | [Execution and accounting](docs/engine-runtime-design.md#3-delayed-execution-ledger-and-feedback) |
+| 04 · Research validation | How are parameters and results evaluated without leakage? | [Validation and reporting](docs/engine-runtime-design.md#4-statistical-validation-and-reproducible-reporting) |
+
+### 01 — Data preparation and event clock
+
+**Input:** synthetic or permitted local data. **Output:** chronological events with explicit availability times.
 
 ~~~mermaid
 sequenceDiagram
-    participant D as Market data
+    autonumber
+    participant U as Researcher
+    participant D as Data loader
+    participant V as Validator
+    participant F as Event feed
     participant E as Event engine
-    participant X as Execution
-    participant P as Portfolio
+    U->>D: Dataset, units, timezone and provenance
+    D->>V: Normalized OHLC or quote records
+    alt Invalid schema, duplicate or ambiguous time
+        V-->>U: Reject dataset with reason
+    else Valid records
+        V->>F: Validated records and availability times
+        F->>E: Initialize ordered event stream
+        loop Each eligible observation
+            F->>E: Open event - open price only
+            Note over F,E: High, low and close remain unavailable
+            F->>E: Completed-bar event - full OHLC now available
+            E->>E: Advance clock and record sequence ID
+        end
+        F-->>E: End-of-data event
+    end
+~~~
+
+The engine may internally store the full dataset, but the strategy must receive only the history available at the current decision timestamp. Equal-timestamp ordering and bar availability must be defined explicitly. [Explore data contracts and failure paths](docs/engine-runtime-design.md#1-data-preparation-and-chronological-event-clock).
+
+### 02 — Strategy signal, sizing and risk approval
+
+**Input:** completed observation and current portfolio snapshot. **Output:** approved pending order or a recorded no-action/rejection.
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant E as Event engine
     participant S as Strategy
+    participant O as Order manager
     participant R as Risk
-    loop Chronological observations
-        D->>E: Next observation
-        E->>X: Previously queued eligible orders
-        X->>P: Fill and fee or rejection
-        E->>P: Mark completed observation
-        E->>S: Available history and state
-        S->>R: Target position
-        alt Approved
-            R->>E: Queue future eligible order
-        else Rejected
-            R->>E: Record reason
+    participant Q as Pending queue
+    E->>S: Available history and immutable portfolio state
+    S->>S: Check warm-up and calculate indicator
+    alt Insufficient history or no valid signal
+        S-->>E: No new order
+    else Valid signal
+        S->>O: Desired signed target in ounces
+        O->>O: Check outstanding order and target minus position
+        alt Existing pending order or zero quantity
+            O-->>E: Suppress duplicate or no-op
+        else Nonzero candidate order
+            O->>R: Candidate quantity and current state
+            R->>R: Check exposure, cash and collateral policy
+            alt Risk approves
+                R-->>O: Approved order constraints
+                O->>Q: Store order ID and future eligibility rule
+                Q-->>E: Pending status - no ledger change
+            else Risk rejects
+                R-->>E: Audit rejection reason - no fill
+            end
         end
     end
 ~~~
 
-This is the [planned runtime contract](docs/runtime-execution.md). The current executable only provides the CLI foundation; the financial modules shown above do not exist yet.
+A signal is not an order, and an order is not a fill. Approval must be evaluated again against the later execution price. [Explore decision rules, quantity units and acceptance tests](docs/engine-runtime-design.md#2-signal-generation-and-risk-approval).
+
+### 03 — Delayed execution, accounting and feedback
+
+**Input:** previously approved order and later eligible open or quote. **Output:** fill/rejection and reconciled portfolio state.
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant F as Event feed
+    participant E as Event engine
+    participant Q as Pending queue
+    participant X as Execution
+    participant R as Risk
+    participant P as Portfolio
+    F->>E: Later open or quote event
+    E->>Q: Retrieve eligible pending order
+    opt Eligible pending order exists
+        Q-->>E: Order ID, quantity and eligibility
+        E->>X: Order and currently available execution price
+        X->>R: Recheck risk using current price and state
+        alt Ineligible or risk rejected
+            R-->>X: Reject or defer under declared policy
+            X-->>E: Audit status - no ledger mutation
+            E->>Q: Record rejection or retain deferred order
+        else Accepted
+            R-->>X: Execution permitted
+            X->>X: Calculate adverse fill price and commission
+            X->>P: Apply unique fill ID, signed quantity, price, fee
+            P->>P: Update cash and quantity once
+            P-->>E: Fill receipt and ledger state
+            E->>Q: Mark order filled
+        end
+    end
+    F->>E: Completed observation and marking price
+    E->>P: Mark positions at available price
+    P->>P: Reconcile equity, exposure and drawdown
+    alt Ledger invariant fails
+        P-->>E: Stop experiment and retain diagnostics
+    else Accounting reconciles
+        P-->>E: Read-only snapshot for next strategy decision
+    end
+~~~
+
+When data ends, unresolved orders must be recorded, not silently filled. The proposed initial policy expires pending orders and marks remaining positions. Quote-based execution embeds spread in the fill price; a bar-only spread model requires a separate declared approximation. [Explore the ledger equations, worked trace and failure recovery](docs/engine-runtime-design.md#3-delayed-execution-ledger-and-feedback).
+
+### 04 — Statistical validation and reproducible reports
+
+**Input:** immutable data, candidate strategies, cost policy and chronological research protocol. **Output:** traceable out-of-sample metrics and experiment artifacts.
+
+~~~mermaid
+sequenceDiagram
+    autonumber
+    participant U as Researcher
+    participant D as Dataset and splits
+    participant M as Model selection
+    participant E as Offline simulator
+    participant A as Analytics
+    participant R as Reports
+    U->>D: Define dataset, costs, seed and split protocol
+    D-->>M: Training and development data only
+    loop Each candidate or development fold
+        M->>M: Fit using permitted training interval
+        M->>E: Candidate and subsequent validation interval
+        E-->>M: Cost-adjusted results or failure record
+    end
+    M->>M: Freeze selected policy and evaluation protocol
+    M->>D: Request final holdout after freeze
+    D-->>E: Untouched later holdout data
+    M->>E: Frozen policy and fresh simulation state
+    E->>A: Order log, fills, costs and equity history
+    alt Valid and sufficient metric inputs
+        A->>R: Returns, drawdown and uncertainty
+    else Failed or undefined metrics
+        A->>R: Explicit unavailable or failed status
+    end
+    R-->>U: Report, hashes, configuration and trial history
+    Note over M,R: No holdout-driven parameter retuning
+~~~
+
+Walk-forward, purging/embargo, CPCV, CSCV/PBO and Deflated Sharpe Ratio are further research gates; their implementations and statistical references remain outstanding. [Explore validation safeguards and reproducibility criteria](docs/engine-runtime-design.md#4-statistical-validation-and-reproducible-reporting).
+
+**Implementation boundary:** [Current CLI trace](docs/runtime-execution.md#1-actual-cli-journey--confirmed) is the only confirmed executable runtime. The four diagrams above are proposed architecture; their detailed contracts and acceptance criteria are in [engine-runtime-design.md](docs/engine-runtime-design.md). No real backtest results or broker execution are implied.
 
 ## Mathematical models — proposed
 
