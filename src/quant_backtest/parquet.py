@@ -76,10 +76,7 @@ def write_parquet(path: Path, dataset: ImportedDataset) -> None:
             )
             con.executemany(
                 "INSERT INTO bars VALUES (?, ?, ?, ?, ?)",
-                [
-                    (b.timestamp, b.open, b.high, b.low, b.close)
-                    for b in dataset.bars
-                ],
+                [(b.timestamp, b.open, b.high, b.low, b.close) for b in dataset.bars],
             )
             con.execute("COPY bars TO ? (FORMAT PARQUET)", [str(output)])
         # Atomic publication without overwriting an existing destination.
