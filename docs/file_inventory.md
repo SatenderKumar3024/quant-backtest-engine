@@ -1,18 +1,37 @@
-# Foundation inventory
+# Component responsibility matrix
 
-| Path | Responsibility | Verification |
+[Documentation home](index.md) · [Repository README](../README.md)
+
+Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backtest-engine/commit/e6069c4ac6baa780d55370315f98fbbb66be05d7). **Confirmed** = source or observed CI; **Proposed** = design, not implemented; **Unknown** = not independently verified.
+
+## Confirmed implementation and configuration
+
+| Component | Source file | Responsibility | Input | Processing | Output | Dependencies | Failure risk |
+|---|---|---|---|---|---|---|---|
+| Package metadata | [__init__.py](../src/quant_backtest/__init__.py) | Version discovery | Distribution metadata | Lookup with fallback | Version string | importlib.metadata | Stale fallback |
+| Module entry | [__main__.py](../src/quant_backtest/__main__.py) | python -m | Arguments | Call main | CLI result | cli | Import error |
+| CLI | [cli.py](../src/quant_backtest/cli.py) | Dispatch and diagnostics | Command, runtime | Typer and checks | Text/JSON, exit status | Typer, stdlib | Unsupported interpreter |
+| Build | [pyproject.toml](../pyproject.toml) | Package and checks | Dependencies | setuptools, tool config | Installable package | uv, setuptools | Resolver failure |
+| Target version | [.python-version](../.python-version) | Runtime target | Project config | Interpreter selection by tooling | 3.12 target | uv | Missing interpreter |
+| Tests | [test_cli.py](../tests/unit/test_cli.py) | Six CLI checks | CLI invocations | Assertions | Pass/fail | pytest, Typer | Incomplete coverage |
+| CI | [ci.yml](../.github/workflows/ci.yml) | Quality gate | Push / PR | Resolve, sync, test | Logs and artifact | GitHub Actions | No committed lock |
+| Secret/data policy | [.gitignore](../.gitignore), [.env.example](../.env.example) | Exclusions and env guidance | Local files | Ignore patterns | Clean tracked tree | Git | Patterns incomplete |
+
+## Documentation and governance
+
+README: visitor overview; docs/index: navigation; architecture: system boundaries; data-pipeline: proposed observation/storage contracts; runtime-execution: actual CLI and proposed simulation trace; decision-logic: proposed states and feedback; operations: CI and recovery; mathematical_foundation: proposed formulas; quality-audit: evidence and priorities; AGENTS: development rules; roadmap and development log: acceptance and history. License, data license, disclaimer and citation: research governance.
+
+## Proposed component paths (not present at inspected baseline)
+
+| Planned path | Purpose | Critical verification |
 |---|---|---|
-| README.md | Status, target architecture, quickstart | Documentation review |
-| pyproject.toml | Build, entry point, dev checks | Prior offline install |
-| .python-version | Target interpreter | 3.12 pending |
-| .gitignore, .env.example | Exclusions and no secrets | Review |
-| LICENSE, DATA_LICENSE.md, DISCLAIMER.md, CITATION.cff | Governance | Review; dependency license audit pending |
-| ROADMAP.md, DEVELOPMENT_LOG.md | Acceptance gates and audit | Review |
-| docs/architecture.md, docs/mathematical_foundation.md | Runtime and planned financial contracts | Static review, diagram rendering unverified |
-| .github/workflows/ci.yml | Actual resolver bootstrap and quality checks | Remote execution pending |
-| src/quant_backtest/__init__.py | Package version | Prior CLI test |
-| src/quant_backtest/__main__.py | Module invocation | Prior CLI test |
-| src/quant_backtest/cli.py | Diagnostics and version | Prior local tests |
-| tests/unit/test_cli.py | Six smoke tests | Prior local run; remote pending |
+| src/quant_backtest/data/ | Input, schema, provenance | UTC, OHLC and seed tests |
+| src/quant_backtest/engine/ | Events and clock | Causal ordering |
+| src/quant_backtest/strategies/ | Targets | Future perturbation invariance |
+| src/quant_backtest/execution/ | Orders, fills and costs | Hand calculations |
+| src/quant_backtest/portfolio/ | Cash and positions | Reconciliation invariants |
+| src/quant_backtest/risk/ | Limits and collateral | Gap and short scenarios |
+| src/quant_backtest/validation/ | OOS statistics | Reference cases and leakage |
+| src/quant_backtest/analytics/, experiments/, reporting/ | Metrics and evidence | Reproducible manifests |
 
-No market data, simulation or advanced statistics implemented yet.
+Do not treat planned paths as existing imports. No runtime execution is inferred for them.

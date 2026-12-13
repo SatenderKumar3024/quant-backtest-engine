@@ -1,52 +1,114 @@
-# Architecture
+# System architecture
 
-## Implemented runtime
+[Documentation home](index.md) · [Repository README](../README.md)
+
+Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backtest-engine/commit/e6069c4ac6baa780d55370315f98fbbb66be05d7). **Confirmed** = source or observed CI; **Proposed** = design, not implemented; **Unknown** = not independently verified.
+
+## 1. Context map — implemented scope
+
+```mermaid
+flowchart LR
+  U["Researcher"] -->|CLI invocation| P["Local Python package"]
+  P -->|Text or JSON| U
+  S["GitHub source repository"] -->|Push or PR| CI["GitHub Actions"]
+  CI -->|Quality results and lock artifact| U
+  class U input
+  class P process
+  class S,CI infra
+  classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef ingest fill:#cffafe,stroke:#0891b2,color:#164e63
+  classDef process fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  classDef logic fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+  classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  classDef infra fill:#f1f5f9,stroke:#64748b,color:#1e293b
+```
+
+No database, market connection, server, web API, WebSocket or broker integration exists in the inspected source tree.
+
+## 2. Internal component architecture — confirmed
 
 ```mermaid
 flowchart TD
-  U[Researcher] -->|CLI invocation| C[cli.main / Typer]
-  C --> V[version]
-  C --> D[doctor]
-  V --> M[Package metadata]
-  D --> P[Python runtime check]
-  M --> O[Terminal output]
-  P --> O
+  A["pyproject.toml entry point"] --> C["cli.main()"]
+  B["__main__.py"] --> C
+  C --> T["Typer app"]
+  T --> V["version()"]
+  T --> D["doctor()"]
+  V --> I["__init__.py version metadata"]
+  D --> I
+  D --> P["sys / platform / json"]
+  Q["test_cli.py"] -.->|Exercises commands| T
+  class A,B,I,P,Q infra
+  class C,T process
+  class V,D logic
+  classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef ingest fill:#cffafe,stroke:#0891b2,color:#164e63
+  classDef process fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  classDef logic fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+  classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  classDef infra fill:#f1f5f9,stroke:#64748b,color:#1e293b
 ```
 
-The implemented program is offline and terminates after one CLI command. No live market connection, persistence, or trading exists.
+Actual execution entry points and imports are traceable in [cli.py](../src/quant_backtest/cli.py), [__main__.py](../src/quant_backtest/__main__.py), [__init__.py](../src/quant_backtest/__init__.py) and [pyproject.toml](../pyproject.toml).
 
-## Proposed event lifecycle
+## 3. High-level target architecture — proposed
 
 ```mermaid
-sequenceDiagram
-  participant Feed
-  participant Engine
-  participant Execution
-  participant Portfolio
-  participant Strategy
-  participant Risk
-  Feed->>Engine: Validated observation
-  Engine->>Execution: Previously eligible orders
-  Execution->>Portfolio: Fill and fee
-  Engine->>Portfolio: Mark equity
-  Engine->>Strategy: Completed bar and state
-  Strategy->>Risk: Target position
-  alt Approved
-    Risk->>Engine: Queue for later execution
-  else Rejected
-    Risk->>Engine: Audit rejection
-  end
+flowchart TD
+  A["1 · Market data"] -->|Bars or quotes| B["2 · Data validation"]
+  B -->|Chronological observations| C["3 · Event engine"]
+  C -->|Completed bar and state| D["4 · Strategy"]
+  D -->|Target ounces| E{"5 · Risk approval"}
+  E -->|Approved order| F["6 · Simulated execution"]
+  E -->|Rejected| X["Audit rejection"]
+  F -->|Fill and commission| G["7 · Portfolio ledger"]
+  G -.->|State at next decision| C
+  G -->|Equity and returns| H["8 · Statistical validation"]
+  H -->|Out-of-sample evidence| I["9 · Research reports"]
+  class A input
+  class B ingest
+  class C,F,G process
+  class D,H logic
+  class E control
+  class X error
+  class I output
+  classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef ingest fill:#cffafe,stroke:#0891b2,color:#164e63
+  classDef process fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  classDef logic fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+  classDef control fill:#fef3c7,stroke:#d97706,color:#451a03
+  classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  classDef infra fill:#f1f5f9,stroke:#64748b,color:#1e293b
 ```
 
-| Proposed subsystem | Input | Output | Failure mode |
-|---|---|---|---|
-| Data | Bars, quotes | UTC observations | Invalid OHLC, duplicate timestamps |
-| Engine | Events | Ordered history | Look-ahead |
-| Strategy | Causal history | Target | Warm-up, leakage |
-| Risk | Target, equity | Decision | Insufficient collateral |
-| Execution | Eligible order | Fill/rejection | Double spread |
-| Accounting | Fill, mark | Cash, position, equity | Reconciliation error |
-| Validation | Returns, intervals | OOS diagnostics | Selection bias |
-| Reports | Manifest | Metrics, figures | Untraceable claims |
+The simulation loop and offline research analysis are separate responsibilities. The strategy receives causal market history and state, not the ledger's mutation interface. Portfolio updates occur through fills and marks. For timing, see [runtime execution](runtime-execution.md).
 
-Reject invalid data and orders. Stop on invariant failure; retain experiment evidence. Planned behavior, not verified runtime. No broker recovery or live order submission.
+| Layer | Inputs | Processing | Outputs |
+|---|---|---|---|
+| Data and ingestion | Synthetic seed, CSV/Parquet | Schema and UTC checks | Valid observations, provenance |
+| Core engine | Observations, pending orders | Deterministic clock/order | Event history |
+| Strategy | Available history, state | Causal indicators | Target position |
+| Risk | Target, price, equity | Exposure and collateral checks | Approved order or rejection |
+| Execution | Previously eligible order, quote | Spread, slippage, commission | Fill or rejection |
+| Portfolio | Fill, fee, marking price | Cash and position reconciliation | Equity and exposure |
+| Validation | Returns, sample intervals, trials | Chronological and statistical tests | OOS evidence |
+| Reporting | Experiment and metrics | Traceable figures | HTML/Markdown report |
+
+These layer names are target module responsibilities, not existing Python imports. See [component inventory](file_inventory.md) for actual source files.
+
+## 4. Five specialist viewpoints
+
+| Perspective (simulated, not human review) | Primary review |
+|---|---|
+| Systems architecture | Causal module boundaries |
+| Financial data engineering | UTC, provenance and rights |
+| Quantitative runtime | Signal versus fill and units |
+| DevOps and reliability | Reproducibility, CI and error handling |
+| Risk, quality and documentation | Leakage, accounting and evidence traceability |
+
+The development manager gates milestones and release claims. No external specialist sign-off is implied.

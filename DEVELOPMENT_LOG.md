@@ -7,3 +7,9 @@
 2026-12-13: browser automation created private repository SatenderKumar3024/quant-backtest-engine, initialized main. Connector independently confirmed push permission. Initial remote baseline prepared from the local package; README and documentation updated for remote publication. CI now attempts real bootstrap resolution and uploads the generated lock as an artifact, then checks code and tests. This bootstrap is a deliberate deviation from the final locked CI requirement. M0 remains open until real lock committed, target runtime and quality checks verified. No release, live trading or third-party data.
 
 Next: inspect actual CI, correct failures, commit genuine uv.lock and use locked-only CI. Continue M1 only after M0 passes.
+
+## Visual architecture and documentation upgrade — 2026-12-13
+
+Inspected baseline e6069c4ac6baa780d55370315f98fbbb66be05d7, its actual Python source, configuration, tests and repository tree. First remote CI run 49104325628 succeeded on Python 3.12.16; 25 packages resolved, Ruff and mypy passed, six tests passed in 0.96 s, 92% line coverage. Resolver artifact 16672336253 exists, but no tracked lockfile at baseline. M0 remains open.
+
+Documentation-only update: reorganized README, architecture and component inventory; added documentation center, data/storage pipeline, actual CLI and proposed market runtime, decision/state/feedback, CI/troubleshooting, quality audit and persistent AGENTS.md visual standard. No financial code, dependencies or CI configuration changed. Mermaid rendering not independently verified. Current and proposed functions explicitly separated. The updated documentation's own CI status must be checked separately.
