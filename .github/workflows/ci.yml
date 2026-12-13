@@ -22,6 +22,8 @@ jobs:
             uv lock
           fi
           uv sync --locked
+      - name: Export public dependency lock for handoff
+        run: python -c 'from pathlib import Path; import base64; print("LOCK_BEGIN"); print(base64.b64encode(Path("uv.lock").read_bytes()).decode()); print("LOCK_END")'
       - uses: actions/upload-artifact@v4
         with:
           name: resolved-lock
