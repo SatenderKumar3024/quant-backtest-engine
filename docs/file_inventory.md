@@ -35,3 +35,7 @@ README: visitor overview; docs/index: navigation; architecture: system boundarie
 | src/quant_backtest/analytics/, experiments/, reporting/ | Metrics and evidence | Reproducible manifests |
 
 Do not treat planned paths as existing imports. No runtime execution is inferred for them.
+
+## M0 lock update
+
+`uv.lock`: resolver-generated dependency graph and distribution hashes; consumed by locked synchronization. Verify with `uv lock --check`; new CI acceptance pending.

@@ -4,7 +4,7 @@ Release gates, not calendar promises.
 
 | Milestone | Deliverable and gate |
 |---|---|
-| M0 | Charter, package, actual lock, Python 3.12 checks and remote CI |
+| M0 | Charter, package, actual lock, Python 3.12 checks and remote CI (lock update submitted; acceptance pending) |
 | M1 | Deterministic synthetic bars, CSV/Parquet, UTC validation, provenance and storage |
 | M2 | Immutable events, deterministic queue, causal simulation |
 | M3 | Orders, spread/slippage/commission, signed accounting and collateral tests |
