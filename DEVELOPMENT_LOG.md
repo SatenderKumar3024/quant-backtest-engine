@@ -39,3 +39,7 @@ Main ee4a578 CI 49154253978 completed successfully; no open PRs. Added DuckDB ty
 ## M1c lock recovery — 2026-12-14
 
 Main CI 49154253978 remains green. Resolver run 49160732396 job 151228755404 passed resolution, artifact upload, locked sync and lint; format failed and type/tests were skipped. Recovered 65,889 exact bytes from the contiguous base64 handoff and committed the lock (c4aa0beb). Applied reported formatter correction and removed temporary resolver. Replacement locked CI required; persistent provenance and negative tests remain open.
+
+## M1c UTC conversion correction — 2026-12-14
+
+PR CI 49173369063 on 2792e7c passed lock check, locked sync, Ruff lint/format and mypy (6 files). Python 3.12.16 pytest: 27 passed, 1 failed, 90% package coverage; Parquet 71%. DuckDB TIMESTAMPTZ fetch required absent pytz. Corrected SQL projection to UTC wall time and explicitly attached standard-library UTC after null checks; physical schema validation remains unchanged. No new dependency or weakened gate. Replacement CI required. Simulated review: architecture retains adapter boundary; data retains UTC schema; runtime avoids local timezone conversion; DevOps retains lock; risk retains offline-only scope. Manager: no merge until tests and provenance gates pass.
