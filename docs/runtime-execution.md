@@ -44,6 +44,8 @@ Observed CI output (first run):
 
 ## 2. Historical market-event lifecycle — proposed
 
+For the expanded four numbered sequence diagrams, see the [README runtime views](../README.md#how-the-proposed-engine-works) and [detailed engine runtime design](engine-runtime-design.md), which separate event timing, signal/risk approval, delayed fills/ledger and research evaluation.
+
 ```mermaid
 sequenceDiagram
   participant F as Validated data feed
