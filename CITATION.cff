@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the exact version or commit."
+title: "Quantitative Backtesting & Statistical Validation Engine"
+authors:
+  - given-names: Satender
+    family-names: Kumar
+version: "0.1.0.dev0"
+license: MIT

@@ -1,0 +1,18 @@
+# Roadmap
+
+Release gates, not calendar promises.
+
+| Milestone | Deliverable and gate |
+|---|---|
+| M0 | Charter, package, actual lock, Python 3.12 checks and remote CI |
+| M1 | Deterministic synthetic bars, CSV/Parquet, UTC validation, provenance and storage |
+| M2 | Immutable events, deterministic queue, causal simulation |
+| M3 | Orders, spread/slippage/commission, signed accounting and collateral tests |
+| M4 | Buy-and-hold, moving average, Donchian and mean reversion |
+| M5 | Chronological validation, walk-forward, interval purging, CPCV, CSCV/PBO, bootstrap, DSR |
+| M6 | Metrics, experiment manifests, real charts and HTML reports |
+| M7 | Property/regression tests, performance profiling, license and release review |
+
+v0.1.0: verified single-instrument simulation, benchmark and strategy, metrics, chronological validation and demo. v0.2.0: research edition with walk-forward and reports. v0.3.0: advanced validation. v0.4.0: performance and extensions. v1.0.0: stable research-grade release.
+
+Never tag or publish a release without acceptance evidence. Private development until explicit public authorization.
