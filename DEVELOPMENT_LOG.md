@@ -23,3 +23,7 @@ Recovered exact resolver output from successful branch CI run 49110343283, job 1
 [Main CI 49122500130](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49122500130) passed all locked-environment, lint, format, type, test and doctor steps on b8be1bd. M0 accepted.
 
 Added immutable completed bars, UTC and OHLC validation, deterministic seeded generation, provenance fields and invariant tests across 20 seeds. Standard library only; no dependency changes. Branch CI pending. CSV/Parquet, dataset hashes and event feed remain open. Simulated review: architecture isolates data API; data checks chronology; runtime defines completion time; DevOps preserves lock; risk review distinguishes fictional prices from actual markets. Manager gate: CI before merge, M1 remains open.
+
+## M1a CI correction — 2026-12-13
+
+PR #4 CI run 49128665726 failed only at the Ruff format gate in tests/unit/test_data.py; locked dependency verification and lint passed, while mypy, pytest and doctor were skipped. Applied the exact formatter diff reported by the job. No test assertions, financial logic, dependencies or CI gates changed. Replacement CI required before merge. Main b8be1bd remains green (run 49128654074).

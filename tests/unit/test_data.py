@@ -44,9 +44,7 @@ def test_invalid_time() -> None:
     with pytest.raises(ValueError, match="UTC"):
         Bar(START.replace(tzinfo=None), 1, 2, 1, 2)
     with pytest.raises(ValueError, match="UTC"):
-        generate_bars(
-            seed=1, start=START.replace(tzinfo=None), count=1, interval=STEP
-        )
+        generate_bars(seed=1, start=START.replace(tzinfo=None), count=1, interval=STEP)
 
 
 def test_invalid_generation() -> None:
