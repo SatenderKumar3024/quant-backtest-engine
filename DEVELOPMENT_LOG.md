@@ -35,3 +35,7 @@ Main cc116009 passed CI 49140841274; no open PRs at inspection. Added strict CSV
 ## M1c Parquet adapter — 2026-12-14
 
 Main ee4a578 CI 49154253978 completed successfully; no open PRs. Added DuckDB typed Parquet read/write and round-trip tests. Architecture isolates adapter; data review checks schema and ordering; runtime review preserves UTC completion; DevOps uses temporary branch-only resolver, normal CI unchanged; risk review notes caller-managed original provenance and no external data. Manager gate: recover genuine lock, remove temporary workflow, verify locked CI, expand negative tests and persistent provenance before M1 acceptance. No tests claimed yet.
+
+## M1c lock recovery — 2026-12-14
+
+Main CI 49154253978 remains green. Resolver run 49160732396 job 151228755404 passed resolution, artifact upload, locked sync and lint; format failed and type/tests were skipped. Recovered 65,889 exact bytes from the contiguous base64 handoff and committed the lock (c4aa0beb). Applied reported formatter correction and removed temporary resolver. Replacement locked CI required; persistent provenance and negative tests remain open.
