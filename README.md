@@ -5,7 +5,7 @@
 [Start here](docs/index.md) · [Architecture](docs/architecture.md) · [Runtime walkthrough](docs/runtime-execution.md) · [Roadmap](ROADMAP.md) · [CI results](https://github.com/SatenderKumar3024/quant-backtest-engine/actions)
 
 > [!IMPORTANT]
-> Current status: **M0 — research foundation**, version `0.1.0.dev0`. The CLI and diagnostics work. Market data, strategy simulation, execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
+> Current status: **M1 — data foundation in development**, version `0.1.0.dev0`. The CLI and diagnostics work. Synthetic bar generation is available as a Python API in this increment. Historical ingestion, strategy simulation, execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
 
 
 ## Visual navigation — click to explore
@@ -104,8 +104,8 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 
 | Milestone | Capability | Status at inspected baseline |
 |---|---|---|
-| M0 | CLI, packaging, diagnostics, CI | Implemented; lockfile gate open |
-| M1 | Data schemas, synthetic data, ingestion | Planned |
+| M0 | CLI, packaging, diagnostics, CI | Accepted |
+| M1 | Data schemas, synthetic data, ingestion | Synthetic API added; CSV/Parquet pending |
 | M2 | Event engine and causal timing | Planned |
 | M3 | Execution, accounting and risk | Planned |
 | M4 | Benchmark and trading strategies | Planned |
@@ -113,7 +113,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 | M6 | Analytics, experiments and reports | Planned |
 | M7 | Benchmarks, integration and release | Planned |
 
-The [first observed CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) completed successfully: Python 3.12.16, six tests passed, 92% foundation line coverage, Ruff and mypy passed. The resolver-generated lock is included in the M0 lock update; locked-only CI acceptance is pending. These results apply to the inspected baseline, not future code. See [all Actions runs](https://github.com/SatenderKumar3024/quant-backtest-engine/actions).
+The [first observed CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) completed successfully: Python 3.12.16, six tests passed, 92% foundation line coverage, Ruff and mypy passed. The resolver-generated lock is included in the M0 lock update; locked-only main CI passed. These results apply to the inspected baseline, not future code. See [all Actions runs](https://github.com/SatenderKumar3024/quant-backtest-engine/actions).
 
 
 ## How the proposed engine works
@@ -275,7 +275,7 @@ sequenceDiagram
 
 Walk-forward, purging/embargo, CPCV, CSCV/PBO and Deflated Sharpe Ratio are further research gates; their implementations and statistical references remain outstanding. [Explore validation safeguards and reproducibility criteria](docs/engine-runtime-design.md#4-statistical-validation-and-reproducible-reporting).
 
-**Implementation boundary:** [Current CLI trace](docs/runtime-execution.md#1-actual-cli-journey--confirmed) is the only confirmed executable runtime. The four diagrams above are proposed architecture; their detailed contracts and acceptance criteria are in [engine-runtime-design.md](docs/engine-runtime-design.md). No real backtest results or broker execution are implied.
+**Implementation boundary (CLI):** [Current CLI trace](docs/runtime-execution.md#1-actual-cli-journey--confirmed) describes the CLI runtime; the synthetic data API is separate. The four diagrams above are proposed architecture; their detailed contracts and acceptance criteria are in [engine-runtime-design.md](docs/engine-runtime-design.md). No real backtest results or broker execution are implied.
 
 ## Mathematical models — proposed
 
@@ -486,11 +486,11 @@ Exact splits, trial definitions, reference cases and advanced statistical algori
 | CLI commands | Implemented | [cli.py](src/quant_backtest/cli.py) |
 | Entry point and package metadata | Implemented | [__main__.py](src/quant_backtest/__main__.py), [__init__.py](src/quant_backtest/__init__.py), [pyproject.toml](pyproject.toml) |
 | Foundation tests | Implemented | [test_cli.py](tests/unit/test_cli.py) |
-| CI and resolver | Implemented, bootstrap mode | [CI configuration](.github/workflows/ci.yml), [operations](docs/operations.md) |
+| CI and resolver | Implemented, locked-only | [CI configuration](.github/workflows/ci.yml), [operations](docs/operations.md) |
 | Data, strategies, execution and accounting | Proposed | [Architecture](docs/architecture.md) |
 | Financial and statistical models | Proposed | [Mathematical foundation](docs/mathematical_foundation.md), [roadmap](ROADMAP.md) |
 
-Inspected baseline: [4034ae4](https://github.com/SatenderKumar3024/quant-backtest-engine/commit/4034ae4e9809d75c34371dd2ae59a842c62b690e). Its [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104817223) succeeded. The CLI still reports simulation_available=false and live_trading=false; the dependency lock is not tracked and no financial research release exists.
+Inspected baseline: [4034ae4](https://github.com/SatenderKumar3024/quant-backtest-engine/commit/4034ae4e9809d75c34371dd2ae59a842c62b690e). Its [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104817223) succeeded. The CLI still reports simulation_available=false and live_trading=false; the dependency lock is now tracked and no financial research release exists.
 
 ## Quickstart
 
@@ -544,3 +544,9 @@ No market dataset or broker credentials are required for current commands. There
 [MIT license](LICENSE) · [Data rights](DATA_LICENSE.md) · [Financial disclaimer](DISCLAIMER.md) · [Citation](CITATION.cff)
 
 Technical references: [uv projects and sync](https://docs.astral.sh/uv/concepts/projects/sync/), [Typer testing](https://typer.tiangolo.com/tutorial/testing/).
+
+## M1 synthetic data API
+
+[Main CI 49122500130](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49122500130) passed all locked-environment, lint, format, type, test and doctor steps on b8be1bd. M0 accepted.
+
+See [data pipeline](docs/data-pipeline.md) for the new immutable bar and generator API. No storage adapter or financial simulation yet.

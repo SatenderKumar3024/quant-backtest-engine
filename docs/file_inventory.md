@@ -14,7 +14,7 @@ Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backt
 | Build | [pyproject.toml](../pyproject.toml) | Package and checks | Dependencies | setuptools, tool config | Installable package | uv, setuptools | Resolver failure |
 | Target version | [.python-version](../.python-version) | Runtime target | Project config | Interpreter selection by tooling | 3.12 target | uv | Missing interpreter |
 | Tests | [test_cli.py](../tests/unit/test_cli.py) | Six CLI checks | CLI invocations | Assertions | Pass/fail | pytest, Typer | Incomplete coverage |
-| CI | [ci.yml](../.github/workflows/ci.yml) | Quality gate | Push / PR | Resolve, sync, test | Logs and artifact | GitHub Actions | No committed lock |
+| CI | [ci.yml](../.github/workflows/ci.yml) | Quality gate | Push / PR | Resolve, sync, test | Logs and artifact | GitHub Actions | Lock consistency failure |
 | Secret/data policy | [.gitignore](../.gitignore), [.env.example](../.env.example) | Exclusions and env guidance | Local files | Ignore patterns | Clean tracked tree | Git | Patterns incomplete |
 
 ## Documentation and governance
@@ -25,7 +25,7 @@ README: visitor overview; docs/index: navigation; architecture: system boundarie
 
 | Planned path | Purpose | Critical verification |
 |---|---|---|
-| src/quant_backtest/data/ | Input, schema, provenance | UTC, OHLC and seed tests |
+| Future data adapters | CSV/Parquet, provenance | UTC, OHLC and seed tests |
 | src/quant_backtest/engine/ | Events and clock | Causal ordering |
 | src/quant_backtest/strategies/ | Targets | Future perturbation invariance |
 | src/quant_backtest/execution/ | Orders, fills and costs | Hand calculations |
@@ -38,4 +38,11 @@ Do not treat planned paths as existing imports. No runtime execution is inferred
 
 ## M0 lock update
 
-`uv.lock`: resolver-generated dependency graph and distribution hashes; consumed by locked synchronization. Verify with `uv lock --check`; new CI acceptance pending.
+`uv.lock`: resolver-generated dependency graph and distribution hashes; consumed by locked synchronization. Verify with `uv lock --check`; main CI accepted.
+
+## M1a source additions
+
+| File | Input | Processing | Output / failure |
+|---|---|---|---|
+| [data.py](../src/quant_backtest/data.py) | Seed, UTC start, count, interval | Generate and validate immutable OHLC | SyntheticDataset or ValueError |
+| [test_data.py](../tests/unit/test_data.py) | Seeds and invalid cases | Invariant assertions | Test results pending CI |

@@ -4,7 +4,7 @@
 
 Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backtest-engine/commit/e6069c4ac6baa780d55370315f98fbbb66be05d7). **Confirmed** = source or observed CI; **Proposed** = design, not implemented; **Unknown** = not independently verified.
 
-**Proposed, M1 onward.** No market-data loader, database, synthetic generator or persistent market store exists in the current implementation.
+**M1a:** synthetic generator and immutable completed bars added in this increment. No market-data loader, database or persistent market store yet. The following end-to-end design remains proposed.
 
 ## 1. End-to-end pipeline
 
@@ -77,3 +77,19 @@ This is a logical model, not a deployed relational database. Planned storage: pe
 ## 4. Example observation (synthetic illustration only)
 
 A completed XAUUSD-style bar has open 2000, high 2003, low 1999, close 2002 USD/oz and a timezone-aware UTC completion timestamp. It passes the OHLC relationship check; a high of 1998 would fail. No execution or profitability claim follows from the sample.
+
+## 5. M1a Python API (added; CI pending)
+
+```mermaid
+flowchart LR
+  A[Seed and UTC start] --> B[generate_bars]
+  B --> C{Bar validation}
+  C -->|Valid| D[SyntheticDataset]
+  C -->|Invalid| E[ValueError]
+  classDef ok fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  class B,D ok
+  class E err
+```
+
+`generate_bars` returns a tuple of immutable bars with completion timestamps, seed, synthetic source label, symbol and units. Prices use a fictional bounded multiplicative random walk starting at 2000; not calibrated to gold or trading sessions. Reproducibility is scoped to the same generator version and runtime. CSV/Parquet, quote schema and dataset checksums remain pending.

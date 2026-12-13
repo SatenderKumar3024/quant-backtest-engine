@@ -112,3 +112,7 @@ These layer names are target module responsibilities, not existing Python import
 | Risk, quality and documentation | Leakage, accounting and evidence traceability |
 
 The development manager gates milestones and release claims. No external specialist sign-off is implied.
+
+## 5. M1a data component (added; CI pending)
+
+The standalone [data API](../src/quant_backtest/data.py) generates immutable completed bars and validates chronology. It is not yet connected to the CLI or an event engine. See [data pipeline](data-pipeline.md#5-m1a-python-api-added-ci-pending).

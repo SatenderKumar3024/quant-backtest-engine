@@ -25,17 +25,22 @@ Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backt
 | Severity | Gap | Evidence to close |
 |---|---|---|
 | Critical for final engine | No financial simulation, ledger or leakage testing | M1–M5 implementations, deterministic and invariant tests |
-| High | Reproducibility not fully closed | Commit genuine resolver output, locked-only CI |
+| Closed | M0 dependency reproducibility | Locked-only main CI passed |
 | High | No historical-data rights review | Provider terms and manifest |
 | High | No statistical validity evidence | Reference-case tests and OOS experiments |
 | Medium | No performance benchmark or reports | Measured workloads and traceable charts |
 | Medium | Diagrams not independently rendered | Render all Mermaid blocks and inspect legibility |
 | Low | Documentation will drift as code evolves | Update diagrams and responsibility matrix in each milestone |
 
-M0 remains open because a generated artifact is not a tracked lockfile. Coverage is for the tiny foundation only and does not prove financial correctness.
+M0 is accepted following the successful locked-only main CI. Coverage is for the tiny foundation only and does not prove financial correctness.
 
 The documentation audit is based on source inspection plus observed CI, not a production deployment or a new financial backtest. Simulated specialist viewpoints are not independent human review.
 
 ## M0 lock update
 
 Exact lock recovered from [successful handoff CI](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49110343283). The new locked-only workflow must pass before M0 closes; prior bootstrap evidence is historical.
+
+## M1a gate
+
+[Main CI 49122500130](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49122500130) passed all locked-environment, lint, format, type, test and doctor steps on b8be1bd. M0 accepted.
+Synthetic generation and validation tests added; new CI pending. No financial simulation or storage acceptance yet.
