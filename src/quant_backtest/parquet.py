@@ -1,6 +1,7 @@
 """Offline Parquet ingestion and persistence using DuckDB."""
 
 import hashlib
+from datetime import UTC
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -37,13 +38,15 @@ def load_parquet(
             if [(row[0], row[1]) for row in schema] != expected:
                 raise ValueError("unexpected Parquet schema")
             rows = con.execute(
-                "SELECT * FROM read_parquet(?)", [str(snapshot)]
+                "SELECT timestamp AT TIME ZONE 'UTC', open, high, low, close "
+                "FROM read_parquet(?)",
+                [str(snapshot)],
             ).fetchall()
     bars: list[Bar] = []
     for row in rows:
         if any(value is None for value in row):
             raise ValueError("null Parquet observation")
-        bar = Bar(*row)
+        bar = Bar(row[0].replace(tzinfo=UTC), *row[1:])
         if bars and bar.timestamp <= bars[-1].timestamp:
             raise ValueError("timestamps must be strictly increasing")
         bars.append(bar)
