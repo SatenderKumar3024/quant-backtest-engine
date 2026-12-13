@@ -116,3 +116,16 @@ The development manager gates milestones and release claims. No external special
 ## 5. M1a data component (added; CI pending)
 
 The standalone [data API](../src/quant_backtest/data.py) generates immutable completed bars and validates chronology. It is not yet connected to the CLI or an event engine. See [data pipeline](data-pipeline.md#5-m1a-python-api-added-ci-pending).
+
+## M1b adapter (branch, CI pending)
+
+```mermaid
+flowchart LR
+ F[Local CSV] --> I[ingestion.load_csv]
+ I --> B[data.Bar validation]
+ B --> D[ImportedDataset]
+ I --> H[SHA-256]
+ H --> D
+```
+
+Offline Python API only; no provider connection or simulation.

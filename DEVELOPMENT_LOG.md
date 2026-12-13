@@ -27,3 +27,7 @@ Added immutable completed bars, UTC and OHLC validation, deterministic seeded ge
 ## M1a CI correction — 2026-12-13
 
 PR #4 CI run 49128665726 failed only at the Ruff format gate in tests/unit/test_data.py; locked dependency verification and lint passed, while mypy, pytest and doctor were skipped. Applied the exact formatter diff reported by the job. No test assertions, financial logic, dependencies or CI gates changed. Replacement CI required before merge. Main b8be1bd remains green (run 49128654074).
+
+## M1b CSV ingestion — 2026-12-14
+
+Main cc116009 passed CI 49140841274; no open PRs at inspection. Added strict CSV adapter and tests, source-byte SHA-256 and explicit caller provenance. Architecture: separate adapter; data: reject malformed/unsorted bars; runtime: completed UTC timestamps; DevOps: no dependency changes; risk: declarations do not prove rights. Manager: CI before merge; Parquet remains open. No local execution claimed.

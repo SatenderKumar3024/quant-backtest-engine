@@ -16,3 +16,5 @@ Release gates, not calendar promises.
 v0.1.0: verified single-instrument simulation, benchmark and strategy, metrics, chronological validation and demo. v0.2.0: research edition with walk-forward and reports. v0.3.0: advanced validation. v0.4.0: performance and extensions. v1.0.0: stable research-grade release.
 
 Never tag or publish a release without acceptance evidence. Private development until explicit public authorization.
+
+M1a main CI 49140841274 passed. M1b CSV ingestion and byte provenance submitted; Parquet and storage acceptance remain open.

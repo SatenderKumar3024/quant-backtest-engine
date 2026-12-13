@@ -44,3 +44,5 @@ Exact lock recovered from [successful handoff CI](https://github.com/SatenderKum
 
 [Main CI 49122500130](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49122500130) passed all locked-environment, lint, format, type, test and doctor steps on b8be1bd. M0 accepted.
 Synthetic generation and validation tests added; new CI pending. No financial simulation or storage acceptance yet.
+
+M1a post-merge [CI 49140841274](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49140841274) passed. M1b CSV tests added; results pending. Parquet and independent data rights review remain open.

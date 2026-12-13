@@ -550,3 +550,7 @@ Technical references: [uv projects and sync](https://docs.astral.sh/uv/concepts/
 [Main CI 49122500130](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49122500130) passed all locked-environment, lint, format, type, test and doctor steps on b8be1bd. M0 accepted.
 
 See [data pipeline](docs/data-pipeline.md) for the new immutable bar and generator API. No storage adapter or financial simulation yet.
+
+## M1b — CSV ingestion
+
+The proposed branch adds strict local UTF-8 CSV ingestion with SHA-256 source-byte identity and explicit caller-declared rights and synthetic status. See [data pipeline](docs/data-pipeline.md). CI pending; Parquet remains planned.
