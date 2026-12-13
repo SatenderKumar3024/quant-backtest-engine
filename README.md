@@ -153,15 +153,15 @@ The following equations expand the existing [mathematical foundation](docs/mathe
 
 For a completed OHLC bar with open $O_t$, high $H_t$, low $L_t$ and close $P_t$:
 
-$
+$$
 0<L_t\leq\min(O_t,P_t)\leq\max(O_t,P_t)\leq H_t
-$
+$$
 
 Reject nonfinite prices, unordered or duplicate timestamps, and quotes whose bid exceeds ask. Specify the observation's availability time before using its price in a signal.
 
-$
+$$
 r_t=\frac{P_t}{P_{t-1}}-1,\qquad \ell_t=\ln\left(\frac{P_t}{P_{t-1}}\right)
-$
+$$
 
 These are simple and log instrument returns, respectively. Portfolio returns additionally depend on exposure, execution and costs. [Data pipeline](docs/data-pipeline.md).
 
@@ -179,27 +179,27 @@ These are simple and log instrument returns, respectively. Portfolio returns add
 
 A trailing simple moving average:
 
-$
+$$
 \operatorname{SMA}_w(t)=\frac{1}{w}\sum_{j=0}^{w-1}P_{t-j}
-$
+$$
 
 For fast and slow windows with $w_f<w_s$, a candidate trend score is:
 
-$
+$$
 a_t=\operatorname{SMA}_{w_f}(t)-\operatorname{SMA}_{w_s}(t)
-$
+$$
 
 A prior-window Donchian comparison excludes the current bar from its reference bounds:
 
-$
+$$
 U_t=\max_{1\leq j\leq w}H_{t-j},\qquad D_t=\min_{1\leq j\leq w}L_{t-j}
-$
+$$
 
 A candidate mean-reversion signal compares a completed price with its earlier mean and standard deviation:
 
-$
+$$
 z_t=\frac{P_t-\mu_{t-1,w}}{\sigma_{t-1,w}}
-$
+$$
 
 Insufficient history or zero standard deviation makes the score unavailable. Exact windows, thresholds, sizing and entry/exit policies are open implementation decisions. No profitability is implied.
 
@@ -209,19 +209,19 @@ Insufficient history or zero standard deviation makes the score unavailable. Exa
 
 With no outstanding order, subtract the current signed position from the desired target:
 
-$
+$$
 \Delta q_t=q_t^\star-q_t
-$
+$$
 
 Moving from +2 oz to -1 oz would require -3 oz of signed change. Pending orders must also be considered to avoid duplicate exposure.
 
 For a mark $m_t$ and positive equity $E_t$, the gross notional and a candidate exposure limit are:
 
-$
+$$
 N_t=|q_t m_t|,\qquad N_t\leq\lambda E_t
-$
+$$
 
-For example, an illustrative 50% limit on $10,000 equity at a $2,000/oz mark permits $5,000 gross notional, or 2.5 oz before rounding and other constraints. The actual limits, collateral and lot conventions remain unresolved.
+For example, an illustrative 50% limit on USD 10,000 equity at a USD 2,000/oz mark permits USD 5,000 gross notional, or 2.5 oz before rounding and other constraints. The actual limits, collateral and lot conventions remain unresolved.
 
 ~~~mermaid
 flowchart LR
@@ -244,9 +244,9 @@ flowchart LR
 
 For ask $a_t$, bid $b_t$ and nonnegative adverse slippage $s_t$ in USD/oz:
 
-$
+$$
 p_{\mathrm{buy}}=a_t+s_t,\qquad p_{\mathrm{sell}}=b_t-s_t
-$
+$$
 
 A signed fill changes cash by the trade notional and a separate nonnegative fee. Spread is already incorporated into the fill price; do not deduct it twice. A signal generated using a completed bar cannot execute at that bar's already-observed open.
 
@@ -254,19 +254,19 @@ A signed fill changes cash by the trade notional and a separate nonnegative fee.
 
 For signed fill quantity $\Delta q$, execution price $p_f$ and fee $f$:
 
-$
+$$
 C_{t+}=C_{t-}-\Delta q\,p_f-f
-$
+$$
 
-$
+$$
 q_{t+}=q_{t-}+\Delta q,\qquad E_t=C_t+q_t m_t
-$
+$$
 
 For a fully closed long position of $Q$ ounces:
 
-$
+$$
 \operatorname{PnL}_{\mathrm{net}}=Q(p_{\mathrm{out}}-p_{\mathrm{in}})-f_{\mathrm{in}}-f_{\mathrm{out}}
-$
+$$
 
 Partial closes, reversals, short collateral and cost-basis accounting still need implemented policies and tests.
 
@@ -274,22 +274,22 @@ Partial closes, reversals, short collateral and cost-basis accounting still need
 
 **Hand-calculated illustration, not a real trade or backtest.**
 
-Start with $10,000 and no position. A hypothetical approved order buys 2 oz at a later eligible event: ask $2,000.80 plus $0.20 slippage and a $1 commission. Mark at $2,000/oz. A subsequent mark is $2,005; the later sale fills at bid $2,004.20 minus $0.20 slippage with another $1 commission.
+Start with USD 10,000 and no position. A hypothetical approved order buys 2 oz at a later eligible event: ask USD 2,000.80 plus USD 0.20 slippage and a USD 1 commission. Mark at USD 2,000/oz. A subsequent mark is USD 2,005; the later sale fills at bid USD 2,004.20 minus USD 0.20 slippage with another USD 1 commission.
 
 | Event | Calculation | Cash | Position | Equity |
 |---|---|---:|---:|---:|
-| Initial | No position | $10,000 | 0 oz | $10,000 |
-| Buy and mark | 10,000 − 2 × 2,001 − 1 | $5,997 | +2 oz | $9,997 |
-| Later mark | 5,997 + 2 × 2,005 | $5,997 | +2 oz | $10,007 |
-| Sell and close | 5,997 + 2 × 2,004 − 1 | $10,005 | 0 oz | $10,005 |
+| Initial | No position | USD 10,000 | 0 oz | USD 10,000 |
+| Buy and mark | 10,000 − 2 × 2,001 − 1 | USD 5,997 | +2 oz | USD 9,997 |
+| Later mark | 5,997 + 2 × 2,005 | USD 5,997 | +2 oz | USD 10,007 |
+| Sell and close | 5,997 + 2 × 2,004 − 1 | USD 10,005 | 0 oz | USD 10,005 |
 
-$
+$$
 \operatorname{PnL}_{\mathrm{net}}=2(2004-2001)-1-1=5\ \mathrm{USD}
-$
+$$
 
-$
+$$
 R_{\mathrm{total}}=\frac{10005}{10000}-1=0.05\%
-$
+$$
 
 [![Illustrative equity: 10000, 9997, 10007 and 10005 USD; not backtested results](docs/assets/illustrative-equity.svg)](docs/mathematical_foundation.md)
 
@@ -301,21 +301,21 @@ Click the chart for the mathematical contract, or [open the full-size SVG](docs/
 
 With no external cash flows and positive prior equity:
 
-$
+$$
 R_t=\frac{E_t}{E_{t-1}}-1,\qquad R_{\mathrm{total}}=\frac{E_T}{E_0}-1
-$
+$$
 
 Peak equity, signed drawdown and positive maximum drawdown magnitude:
 
-$
+$$
 M_t=\max_{0\leq j\leq t}E_j,\qquad d_t=\frac{E_t}{M_t}-1,\qquad \operatorname{MDD}=-\min_t d_t
-$
+$$
 
 The illustrative example has 0.03% maximum drawdown immediately after entry. For aligned excess returns $u_t=R_t-r_{f,t}$, candidate sample volatility and unannualized Sharpe ratio are:
 
-$
+$$
 s_u=\sqrt{\frac{\sum_{t=1}^{n}(u_t-\bar{u})^2}{n-1}},\qquad \operatorname{SR}_{\mathrm{period}}=\frac{\bar{u}}{s_u}
-$
+$$
 
 Define the observation frequency, risk-free-rate convention, sample requirements and zero-variance handling before calculating or annualizing these metrics. No empirical Sharpe ratio has been calculated by this repository.
 
