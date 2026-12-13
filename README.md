@@ -281,17 +281,17 @@ Start with USD 10,000 and no position. A hypothetical approved order buys 2 oz a
 | Initial | No position | USD 10,000 | 0 oz | USD 10,000 |
 | Buy and mark | 10,000 − 2 × 2,001 − 1 | USD 5,997 | +2 oz | USD 9,997 |
 | Later mark | 5,997 + 2 × 2,005 | USD 5,997 | +2 oz | USD 10,007 |
-| Sell and close | 5,997 + 2 × 2,004 − 1 | USD 10,005 | 0 oz | USD 10,005 |
+| Sell and close | 5,997 + 2 × 2,004 − 1 | USD 10,004 | 0 oz | USD 10,004 |
 
 $$
-\operatorname{PnL}_{\mathrm{net}}=2(2004-2001)-1-1=5\ \mathrm{USD}
+\operatorname{PnL}_{\mathrm{net}}=2(2004-2001)-1-1=4\ \mathrm{USD}
 $$
 
 $$
-R_{\mathrm{total}}=\frac{10005}{10000}-1=0.05\%
+R_{\mathrm{total}}=\frac{10004}{10000}-1=0.04\%
 $$
 
-[![Illustrative equity: 10000, 9997, 10007 and 10005 USD; not backtested results](docs/assets/illustrative-equity.svg)](docs/mathematical_foundation.md)
+[![Illustrative equity: 10000, 9997, 10007 and 10004 USD; not backtested results](docs/assets/illustrative-equity.svg)](docs/mathematical_foundation.md)
 
 Click the chart for the mathematical contract, or [open the full-size SVG](docs/assets/illustrative-equity.svg). Its vertical axis is truncated to make the small changes visible.
 
