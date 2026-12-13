@@ -9,6 +9,7 @@ Choose a reading path; each page separates confirmed implementation from future 
 | 01 | [Architecture](architecture.md) | Context, components, trust boundaries |
 | 02 | [Data pipeline](data-pipeline.md) | Observation schema, chronology, provenance |
 | 03 | [Runtime execution](runtime-execution.md) | Actual CLI trace and proposed bar-by-bar simulation |
+| 03a | [Detailed engine runtime design](engine-runtime-design.md) | Four proposed workflows, interface contracts, failure paths and acceptance gates |
 | 04 | [Decision logic](decision-logic.md) | Strategy signals, order states, feedback |
 | 05 | [Mathematical foundation](mathematical_foundation.md) | Prices, cash, equity, exposure and units |
 | 06 | [Operations](operations.md) | CI, errors, troubleshooting and security |
