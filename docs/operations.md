@@ -10,10 +10,9 @@ Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backt
 flowchart TD
   G["GitHub push or pull request"] --> C["Checkout"]
   C --> P["Setup Python 3.12 and uv"]
-  P --> L{"Lockfile present?"}
-  L -->|No: bootstrap| B["Resolve dependencies"]
-  L -->|Yes| S["uv sync --locked"]
-  B --> S
+  P --> L["uv lock --check"]
+  L --> S["uv sync --locked"]
+  L -->|Failure| X
   S --> A["Upload lock artifact"]
   A --> Q["Ruff and mypy"]
   Q --> T["pytest and CLI doctor"]
@@ -24,7 +23,7 @@ flowchart TD
   class G input
   class C,P,A infra
   class L control
-  class B,S,Q,T process
+  class S,Q,T process
   class O output
   class X error
   classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -37,7 +36,7 @@ flowchart TD
   classDef infra fill:#f1f5f9,stroke:#64748b,color:#1e293b
 ```
 
-[CI workflow](../.github/workflows/ci.yml) uses read-only contents permissions. It currently bootstraps when the lockfile is absent. First [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) confirmed resolution of 25 packages, lock artifact ID 16672336253, Ruff, mypy, six passing tests and 92% coverage. No deployment is configured.
+[CI workflow](../.github/workflows/ci.yml) uses read-only contents permissions. The M0 update requires a committed lock and checks freshness before synchronization. New CI acceptance is pending. First [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) confirmed resolution of 25 packages, lock artifact ID 16672336253, Ruff, mypy, six passing tests and 92% coverage. No deployment is configured.
 
 ## 2. Current command failures and recovery
 

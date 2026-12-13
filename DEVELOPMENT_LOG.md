@@ -13,3 +13,7 @@ Next: inspect actual CI, correct failures, commit genuine uv.lock and use locked
 Inspected baseline e6069c4ac6baa780d55370315f98fbbb66be05d7, its actual Python source, configuration, tests and repository tree. First remote CI run 49104325628 succeeded on Python 3.12.16; 25 packages resolved, Ruff and mypy passed, six tests passed in 0.96 s, 92% line coverage. Resolver artifact 16672336253 exists, but no tracked lockfile at baseline. M0 remains open.
 
 Documentation-only update: reorganized README, architecture and component inventory; added documentation center, data/storage pipeline, actual CLI and proposed market runtime, decision/state/feedback, CI/troubleshooting, quality audit and persistent AGENTS.md visual standard. No financial code, dependencies or CI configuration changed. Mermaid rendering not independently verified. Current and proposed functions explicitly separated. The updated documentation's own CI status must be checked separately.
+
+## M0 locked environment update — 2026-12-13
+
+Recovered exact resolver output from successful branch CI run 49110343283, job 151068403932, using its base64 handoff. Decoded 60,950 bytes without regenerating dependencies. Commit uv.lock and replace bootstrap with uv lock --check and uv sync --locked. Acceptance requires new CI success and merge. No financial modules changed.

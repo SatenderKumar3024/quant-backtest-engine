@@ -113,7 +113,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 | M6 | Analytics, experiments and reports | Planned |
 | M7 | Benchmarks, integration and release | Planned |
 
-The [first observed CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) completed successfully: Python 3.12.16, six tests passed, 92% foundation line coverage, Ruff and mypy passed. The resolver generated a lock artifact, but it is not yet tracked on main. These results apply to the inspected baseline, not future code. See [all Actions runs](https://github.com/SatenderKumar3024/quant-backtest-engine/actions).
+The [first observed CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) completed successfully: Python 3.12.16, six tests passed, 92% foundation line coverage, Ruff and mypy passed. The resolver-generated lock is included in the M0 lock update; locked-only CI acceptance is pending. These results apply to the inspected baseline, not future code. See [all Actions runs](https://github.com/SatenderKumar3024/quant-backtest-engine/actions).
 
 
 ## How the proposed engine works
@@ -494,11 +494,10 @@ Inspected baseline: [4034ae4](https://github.com/SatenderKumar3024/quant-backtes
 
 ## Quickstart
 
-Requires uv and Python 3.12; initial dependency resolution needs package-index access. Once the lockfile is committed, use locked synchronization without regenerating it.
+Requires uv and Python 3.12; dependency installation may need package-index access. Use locked synchronization without regenerating the lock.
 
 ```sh
 uv python install 3.12
-uv lock
 uv sync --locked
 uv run --locked quant-backtest --help
 uv run --locked quant-backtest version

@@ -35,3 +35,7 @@ Inspected baseline: [`e6069c4`](https://github.com/SatenderKumar3024/quant-backt
 M0 remains open because a generated artifact is not a tracked lockfile. Coverage is for the tiny foundation only and does not prove financial correctness.
 
 The documentation audit is based on source inspection plus observed CI, not a production deployment or a new financial backtest. Simulated specialist viewpoints are not independent human review.
+
+## M0 lock update
+
+Exact lock recovered from [successful handoff CI](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49110343283). The new locked-only workflow must pass before M0 closes; prior bootstrap evidence is historical.
