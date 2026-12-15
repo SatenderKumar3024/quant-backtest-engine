@@ -47,3 +47,7 @@ PR CI 49173369063 on 2792e7c passed lock check, locked sync, Ruff lint/format an
 ## M1c persistent lineage — 2026-12-16
 
 Inspected main ee4a578 and draft PR #6 at 160ae78. Main CI 49543795635 and feature CI 49179486621 passed. Added versioned Parquet key-value metadata and separate original/storage hashes, managed reload, explicit external import boundary and negative schema/null/chronology tests. No dependency or lock changes. Simulated review: architect selects single-file atomic publication; data engineer preserves declarations; quant engineer retains chronological UTC bars; QA adds rejection cases; DevOps retains locked CI. Manager: fresh CI and review required before merge. Metadata is not authenticated. No new test result claimed at commit time.
+
+## M1c acceptance gate — 2026-12-16
+
+Observed successful CI runs 49628768042 and 49628755909 on 7e4d0a6; job 152843744706 confirms lock freshness, locked sync, lint, format, mypy, pytest and doctor passed. Add explicit pytest-cov 85% package line coverage failure threshold. No dependency, lock or financial code changes. Simulated review: architect retains storage boundary; data engineer retains provenance; quant engineer retains causal timestamps; QA enforces coverage; DevOps preserves locked checks. Manager requires fresh CI and PR merge before M2. Original uploaded specifications unavailable in conversation file search; repository contracts and explicit milestone instructions used. Mermaid rendering not independently verified.

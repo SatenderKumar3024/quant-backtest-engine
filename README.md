@@ -105,7 +105,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 | Milestone | Capability | Status at inspected baseline |
 |---|---|---|
 | M0 | CLI, packaging, diagnostics, CI | Accepted |
-| M1 | Data schemas, synthetic data, ingestion | Synthetic and CSV verified; Parquet branch pending |
+| M1 | Data schemas, synthetic data, ingestion | Synthetic, CSV and Parquet tests passed; final coverage gate and merge pending |
 | M2 | Event engine and causal timing | Planned |
 | M3 | Execution, accounting and risk | Planned |
 | M4 | Benchmark and trading strategies | Planned |
@@ -557,4 +557,4 @@ Main includes strict local UTF-8 CSV ingestion with SHA-256 source-byte identity
 
 ## M1c — Parquet storage (branch, not accepted)
 
-DuckDB-backed local Parquet read/write, strict typed schema and source-byte identity. Managed Parquet embeds versioned original source, rights, synthetic flag and source SHA-256; reload returns a separate storage-byte hash. External imports require explicit declarations. New negative tests and locked CI verification are pending.
+DuckDB-backed local Parquet read/write, strict typed schema and source-byte identity. Managed Parquet embeds versioned original source, rights, synthetic flag and source SHA-256; reload returns a separate storage-byte hash. External imports require explicit declarations. Locked CI 49628768042 passed for the lineage implementation. The next acceptance check enforces at least 85% package line coverage; merge remains pending.
