@@ -27,5 +27,5 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked mypy src
-      - run: uv run --locked pytest --cov=quant_backtest --cov-report=term-missing
+      - run: uv run --locked pytest --cov=quant_backtest --cov-report=term-missing --cov-fail-under=85
       - run: uv run --locked quant-backtest doctor

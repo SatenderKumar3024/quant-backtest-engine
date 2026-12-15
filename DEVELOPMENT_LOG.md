@@ -31,3 +31,23 @@ PR #4 CI run 49128665726 failed only at the Ruff format gate in tests/unit/test_
 ## M1b CSV ingestion — 2026-12-14
 
 Main cc116009 passed CI 49140841274; no open PRs at inspection. Added strict CSV adapter and tests, source-byte SHA-256 and explicit caller provenance. Architecture: separate adapter; data: reject malformed/unsorted bars; runtime: completed UTC timestamps; DevOps: no dependency changes; risk: declarations do not prove rights. Manager: CI before merge; Parquet remains open. No local execution claimed.
+
+## M1c Parquet adapter — 2026-12-14
+
+Main ee4a578 CI 49154253978 completed successfully; no open PRs. Added DuckDB typed Parquet read/write and round-trip tests. Architecture isolates adapter; data review checks schema and ordering; runtime review preserves UTC completion; DevOps uses temporary branch-only resolver, normal CI unchanged; risk review notes caller-managed original provenance and no external data. Manager gate: recover genuine lock, remove temporary workflow, verify locked CI, expand negative tests and persistent provenance before M1 acceptance. No tests claimed yet.
+
+## M1c lock recovery — 2026-12-14
+
+Main CI 49154253978 remains green. Resolver run 49160732396 job 151228755404 passed resolution, artifact upload, locked sync and lint; format failed and type/tests were skipped. Recovered 65,889 exact bytes from the contiguous base64 handoff and committed the lock (c4aa0beb). Applied reported formatter correction and removed temporary resolver. Replacement locked CI required; persistent provenance and negative tests remain open.
+
+## M1c UTC conversion correction — 2026-12-14
+
+PR CI 49173369063 on 2792e7c passed lock check, locked sync, Ruff lint/format and mypy (6 files). Python 3.12.16 pytest: 27 passed, 1 failed, 90% package coverage; Parquet 71%. DuckDB TIMESTAMPTZ fetch required absent pytz. Corrected SQL projection to UTC wall time and explicitly attached standard-library UTC after null checks; physical schema validation remains unchanged. No new dependency or weakened gate. Replacement CI required. Simulated review: architecture retains adapter boundary; data retains UTC schema; runtime avoids local timezone conversion; DevOps retains lock; risk retains offline-only scope. Manager: no merge until tests and provenance gates pass.
+
+## M1c persistent lineage — 2026-12-16
+
+Inspected main ee4a578 and draft PR #6 at 160ae78. Main CI 49543795635 and feature CI 49179486621 passed. Added versioned Parquet key-value metadata and separate original/storage hashes, managed reload, explicit external import boundary and negative schema/null/chronology tests. No dependency or lock changes. Simulated review: architect selects single-file atomic publication; data engineer preserves declarations; quant engineer retains chronological UTC bars; QA adds rejection cases; DevOps retains locked CI. Manager: fresh CI and review required before merge. Metadata is not authenticated. No new test result claimed at commit time.
+
+## M1c acceptance gate — 2026-12-16
+
+Observed successful CI runs 49628768042 and 49628755909 on 7e4d0a6; job 152843744706 confirms lock freshness, locked sync, lint, format, mypy, pytest and doctor passed. Add explicit pytest-cov 85% package line coverage failure threshold. No dependency, lock or financial code changes. Simulated review: architect retains storage boundary; data engineer retains provenance; quant engineer retains causal timestamps; QA enforces coverage; DevOps preserves locked checks. Manager requires fresh CI and PR merge before M2. Original uploaded specifications unavailable in conversation file search; repository contracts and explicit milestone instructions used. Mermaid rendering not independently verified.

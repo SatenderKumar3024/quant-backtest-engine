@@ -5,7 +5,7 @@
 [Start here](docs/index.md) · [Architecture](docs/architecture.md) · [Runtime walkthrough](docs/runtime-execution.md) · [Roadmap](ROADMAP.md) · [CI results](https://github.com/SatenderKumar3024/quant-backtest-engine/actions)
 
 > [!IMPORTANT]
-> Current status: **M1 — data foundation in development**, version `0.1.0.dev0`. The CLI and diagnostics work. Synthetic bar generation is available as a Python API in this increment. Historical ingestion, strategy simulation, execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
+> Current status: **M1 — data foundation in development**, version `0.1.0.dev0`. The CLI and diagnostics work. Synthetic bar generation is available as a Python API in this increment. CSV ingestion is implemented; Parquet persistence is under review. Strategy simulation, execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
 
 
 ## Visual navigation — click to explore
@@ -105,7 +105,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 | Milestone | Capability | Status at inspected baseline |
 |---|---|---|
 | M0 | CLI, packaging, diagnostics, CI | Accepted |
-| M1 | Data schemas, synthetic data, ingestion | Synthetic API added; CSV/Parquet pending |
+| M1 | Data schemas, synthetic data, ingestion | Synthetic, CSV and Parquet tests passed; final coverage gate and merge pending |
 | M2 | Event engine and causal timing | Planned |
 | M3 | Execution, accounting and risk | Planned |
 | M4 | Benchmark and trading strategies | Planned |
@@ -553,4 +553,8 @@ See [data pipeline](docs/data-pipeline.md) for the new immutable bar and generat
 
 ## M1b — CSV ingestion
 
-The proposed branch adds strict local UTF-8 CSV ingestion with SHA-256 source-byte identity and explicit caller-declared rights and synthetic status. See [data pipeline](docs/data-pipeline.md). CI pending; Parquet remains planned.
+Main includes strict local UTF-8 CSV ingestion with SHA-256 source-byte identity and explicit caller-declared rights and synthetic status. See [data pipeline](docs/data-pipeline.md). Main CI 49154253978 passed. Parquet branch pending.
+
+## M1c — Parquet storage (branch, not accepted)
+
+DuckDB-backed local Parquet read/write, strict typed schema and source-byte identity. Managed Parquet embeds versioned original source, rights, synthetic flag and source SHA-256; reload returns a separate storage-byte hash. External imports require explicit declarations. Locked CI 49628768042 passed for the lineage implementation. The next acceptance check enforces at least 85% package line coverage; merge remains pending.

@@ -15,15 +15,17 @@ flowchart TD
   L -->|Failure| X
   S --> A["Upload lock artifact"]
   A --> Q["Ruff and mypy"]
-  Q --> T["pytest and CLI doctor"]
-  T -->|Success| O["CI pass"]
+  Q --> T["pytest with 85% coverage gate"]
+  T -->|Success| D["CLI doctor"]
+  D -->|Success| O["CI pass"]
+  D -->|Failure| X
   T -->|Failure| X["CI failure"]
   Q -->|Failure| X
   S -->|Failure| X
   class G input
   class C,P,A infra
   class L control
-  class S,Q,T process
+  class S,Q,T,D process
   class O output
   class X error
   classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -36,7 +38,7 @@ flowchart TD
   classDef infra fill:#f1f5f9,stroke:#64748b,color:#1e293b
 ```
 
-[CI workflow](../.github/workflows/ci.yml) uses read-only contents permissions. The M0 update requires a committed lock and checks freshness before synchronization. New CI acceptance is pending. First [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) confirmed resolution of 25 packages, lock artifact ID 16672336253, Ruff, mypy, six passing tests and 92% coverage. No deployment is configured.
+[CI workflow](../.github/workflows/ci.yml) uses read-only contents permissions. The M0 update requires a committed lock and checks freshness before synchronization. M0 locked CI accepted; M1 lineage CI 49628768042 passed. Revised coverage gate awaits fresh CI. First [CI run](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49104325628) confirmed resolution of 25 packages, lock artifact ID 16672336253, Ruff, mypy, six passing tests and 92% coverage. No deployment is configured.
 
 ## 2. Current command failures and recovery
 
@@ -82,3 +84,7 @@ Invalid OHLC → reject dataset; unavailable causal history → no signal; rejec
 ## 4. Security and operations boundaries
 
 No API keys or external accounts are required for current CLI operation. The Git ignore configuration excludes environment secrets, selected key types, raw/processed data and generated experiment manifests; it is not a comprehensive secret scanner. Keep the repository private unless explicitly authorized. No live trading, deployed service, database backups or broker recovery are implemented. Before market-data adapters, verify provider rights and avoid committing credentials or restricted datasets.
+
+## M1c acceptance gate
+
+The temporary resolver was removed after genuine lock recovery. Locked CI now fails if package line coverage is below 85%; no dependency changes. Fresh verification required.

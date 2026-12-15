@@ -46,3 +46,7 @@ Exact lock recovered from [successful handoff CI](https://github.com/SatenderKum
 Synthetic generation and validation tests added; new CI pending. No financial simulation or storage acceptance yet.
 
 M1a post-merge [CI 49140841274](https://github.com/SatenderKumar3024/quant-backtest-engine/actions/runs/49140841274) passed. M1b CSV tests added; results pending. Parquet and independent data rights review remain open.
+
+## M1c branch increment (pending CI)
+
+`src/quant_backtest/parquet.py` uses DuckDB for strict typed local Parquet input and non-overwriting output. `tests/unit/test_parquet.py` adds round-trip and rejection tests. CSV main CI 49154253978 passed. Parquet tests and provenance persistence remain open.

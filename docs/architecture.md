@@ -129,3 +129,7 @@ flowchart LR
 ```
 
 Offline Python API only; no provider connection or simulation.
+
+## M1c branch increment (pending CI)
+
+`src/quant_backtest/parquet.py` uses DuckDB for strict typed local Parquet input and non-overwriting output. `tests/unit/test_parquet.py` adds round-trip and rejection tests. CSV main CI 49154253978 passed. Parquet tests and provenance persistence remain open.
