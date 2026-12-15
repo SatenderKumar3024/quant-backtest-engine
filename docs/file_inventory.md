@@ -57,3 +57,5 @@ Do not treat planned paths as existing imports. No runtime execution is inferred
 ## M1c branch increment (pending CI)
 
 `src/quant_backtest/parquet.py` uses DuckDB for strict typed local Parquet input and non-overwriting output. `tests/unit/test_parquet.py` adds round-trip and rejection tests. CSV main CI 49154253978 passed. Parquet tests and provenance persistence remain open.
+
+M1c lineage increment: `parquet.py` adds `StoredDataset`, `load_stored_parquet`, versioned embedded provenance validation and separate storage checksum. `test_parquet.py` covers managed round-trip, external import and schema/null/order rejection. Fresh CI pending.

@@ -43,3 +43,7 @@ Main CI 49154253978 remains green. Resolver run 49160732396 job 151228755404 pas
 ## M1c UTC conversion correction — 2026-12-14
 
 PR CI 49173369063 on 2792e7c passed lock check, locked sync, Ruff lint/format and mypy (6 files). Python 3.12.16 pytest: 27 passed, 1 failed, 90% package coverage; Parquet 71%. DuckDB TIMESTAMPTZ fetch required absent pytz. Corrected SQL projection to UTC wall time and explicitly attached standard-library UTC after null checks; physical schema validation remains unchanged. No new dependency or weakened gate. Replacement CI required. Simulated review: architecture retains adapter boundary; data retains UTC schema; runtime avoids local timezone conversion; DevOps retains lock; risk retains offline-only scope. Manager: no merge until tests and provenance gates pass.
+
+## M1c persistent lineage — 2026-12-16
+
+Inspected main ee4a578 and draft PR #6 at 160ae78. Main CI 49543795635 and feature CI 49179486621 passed. Added versioned Parquet key-value metadata and separate original/storage hashes, managed reload, explicit external import boundary and negative schema/null/chronology tests. No dependency or lock changes. Simulated review: architect selects single-file atomic publication; data engineer preserves declarations; quant engineer retains chronological UTC bars; QA adds rejection cases; DevOps retains locked CI. Manager: fresh CI and review required before merge. Metadata is not authenticated. No new test result claimed at commit time.

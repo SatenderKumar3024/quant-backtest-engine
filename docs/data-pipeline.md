@@ -122,3 +122,19 @@ flowchart TD
 ```
 
 Exact columns: UTC-aware timestamp and four DOUBLE prices. Source and rights are caller declarations; the new file hash is distinct from the original. Original provenance persistence is not implemented yet. Local filesystem must support hard links. No broker connection.
+
+## 8. Managed Parquet lineage (submitted, CI pending)
+
+```mermaid
+flowchart TD
+ A[ImportedDataset] --> V{Validate lineage and chronology}
+ V -->|Invalid| X[Reject]
+ V -->|Valid| T[Temporary Parquet with versioned metadata]
+ T --> P[Atomic non-overwriting publication]
+ P --> R[load_stored_parquet]
+ R --> C{Schema and metadata valid?}
+ C -->|No| X
+ C -->|Yes| D[Original dataset and separate storage SHA-256]
+```
+
+Original source-byte identity, source, rights, synthetic flag, symbol and units are embedded in the same file. The storage hash identifies the bytes read; neither hash authenticates provider declarations. External files without managed metadata use load_parquet with explicit declarations. Managed files cannot be silently relabeled by that API.
