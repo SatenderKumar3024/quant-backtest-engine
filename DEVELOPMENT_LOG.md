@@ -51,3 +51,7 @@ Inspected main ee4a578 and draft PR #6 at 160ae78. Main CI 49543795635 and featu
 ## M1c acceptance gate — 2026-12-16
 
 Observed successful CI runs 49628768042 and 49628755909 on 7e4d0a6; job 152843744706 confirms lock freshness, locked sync, lint, format, mypy, pytest and doctor passed. Add explicit pytest-cov 85% package line coverage failure threshold. No dependency, lock or financial code changes. Simulated review: architect retains storage boundary; data engineer retains provenance; quant engineer retains causal timestamps; QA enforces coverage; DevOps preserves locked checks. Manager requires fresh CI and PR merge before M2. Original uploaded specifications unavailable in conversation file search; repository contracts and explicit milestone instructions used. Mermaid rendering not independently verified.
+
+## M2 initial replay — 2026-12-16
+
+Main 4b8e5e0 post-merge CI 49664783391 succeeded; no open PRs at inspection. M1 accepted. Add immutable decisions and hypothetical fills, stable sequence, next-bar open price with completion-time reporting, terminal expiry and prefix-only strategy history. No dependencies changed. Architect: separate replay API; data engineer: completion timestamps only; quant engineer: future perturbation test; QA: deterministic ordering and invalid inputs; DevOps: locked CI unchanged. Manager: CI required, M2 remains open. Uploaded specifications unavailable in file search; repository design and explicit requirements used. No test execution claimed yet.

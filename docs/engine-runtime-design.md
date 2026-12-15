@@ -90,3 +90,25 @@ Acceptance: perturb holdout data and verify selected settings remain identical; 
 | Research evaluation | M5–M6 | Holdout isolation, statistical references and artifact traceability |
 
 These are proposed requirements, not new Python APIs. Existing [CLI source](../src/quant_backtest/cli.py) still reports simulation unavailable. See [roadmap](../ROADMAP.md) and [quality audit](quality-audit.md) for implementation gates.
+
+## M2 initial replay API
+
+Submitted implementation, CI pending. Completion timestamps do not establish open timestamps; fills use the next bar open price but are reported at its completion. Strategy receives only an immutable completed-bar prefix. No portfolio state or execution costs yet.
+
+```mermaid
+flowchart TD
+    A[Ordered completed bars] --> B{Valid chronology}
+    B -->|No| X[Reject replay]
+    B -->|Yes| C[Next bar]
+    C --> D[Record prior pending fill at open price]
+    D --> E[Expose completed prefix]
+    E --> F[Strategy callback]
+    F --> G{Finite nonzero quantity or none}
+    G -->|Invalid| X
+    G -->|Valid| H[Record decision if present]
+    H --> I{More bars}
+    I -->|Yes| C
+    I -->|No| J[Return immutable events and expired decision]
+```
+
+Sequence IDs break equal reporting-time ties: fill before decision. The full open-event feed and accounting remain planned.
