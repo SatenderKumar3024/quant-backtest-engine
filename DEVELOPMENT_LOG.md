@@ -63,3 +63,7 @@ PR #7 run 49674974409, job 153008839101: Python 3.12.16, lock freshness and lock
 ## M2 formatter correction — 2026-12-16
 
 PR run 49684582603 (job 153042464253) and push run 49684574721 failed on b0d524e. PR logs confirm Python 3.12.16, lock freshness, locked sync and Ruff lint passed; Ruff format failed on replay.py, so mypy, pytest, coverage and doctor were skipped. Applied exact reported generator-expression formatting in 6bd36b9. Architect/data/quant: no semantic changes; QA: assertions unchanged; DevOps: locked gates unchanged. Manager: require replacement CI, no merge or M3. Main CI 49664783391 remains successful.
+
+## M2 replay verification — 2026-12-16
+
+Feature a952e9c391a6614708723f83e38ceea3a7589160 passed PR CI 49694350858 and push CI 49694343762. Job 153075733507 confirms Python 3.12.16, lock freshness, locked sync, Ruff lint/format, mypy (7 source files), 35 tests passed in 1.67 s, 95.12% package coverage (85% gate), replay.py 100% line coverage, and doctor success. Main 4b8e5e0 CI 49664783391 remains green. Architect: replay foundation verified; data engineer: explicit opening timestamps remain open; quant engineer: next-bar price semantics retained; QA: coverage is not proof of complete causal correctness; DevOps: locked checks passed. Manager: M2 remains open pending explicit open-time feed and further acceptance; no merge or M3 in this increment. Uploaded specifications unavailable in conversation file search. Documentation-only evidence update; its own CI is not yet verified.
