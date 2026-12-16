@@ -59,3 +59,7 @@ Main 4b8e5e0 post-merge CI 49664783391 succeeded; no open PRs at inspection. M1 
 ## M2 CI correction — 2026-12-16
 
 PR #7 run 49674974409, job 153008839101: Python 3.12.16, lock freshness and locked sync passed; Ruff failed B010 and B023 in test_replay.py. Format, mypy, pytest and doctor skipped. Corrected frozen-field assignment test and bound loop quantity in callback (c4501d2). No runtime, dependency or gate changes. Architect/data/quant review: timing and replay contracts unchanged; QA retains assertions; DevOps requires replacement locked CI. Manager: no merge until verified; M2 remains open.
+
+## M2 formatter correction — 2026-12-16
+
+PR run 49684582603 (job 153042464253) and push run 49684574721 failed on b0d524e. PR logs confirm Python 3.12.16, lock freshness, locked sync and Ruff lint passed; Ruff format failed on replay.py, so mypy, pytest, coverage and doctor were skipped. Applied exact reported generator-expression formatting in 6bd36b9. Architect/data/quant: no semantic changes; QA: assertions unchanged; DevOps: locked gates unchanged. Manager: require replacement CI, no merge or M3. Main CI 49664783391 remains successful.
