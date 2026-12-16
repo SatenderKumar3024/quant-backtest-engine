@@ -44,8 +44,7 @@ def replay(
     if not records:
         raise ValueError("empty replay")
     if any(
-        a.timestamp >= b.timestamp
-        for a, b in zip(records, records[1:], strict=False)
+        a.timestamp >= b.timestamp for a, b in zip(records, records[1:], strict=False)
     ):
         raise ValueError("timestamps must be strictly increasing")
     events: list[Decision | Fill] = []
