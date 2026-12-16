@@ -55,3 +55,7 @@ Observed successful CI runs 49628768042 and 49628755909 on 7e4d0a6; job 15284374
 ## M2 initial replay — 2026-12-16
 
 Main 4b8e5e0 post-merge CI 49664783391 succeeded; no open PRs at inspection. M1 accepted. Add immutable decisions and hypothetical fills, stable sequence, next-bar open price with completion-time reporting, terminal expiry and prefix-only strategy history. No dependencies changed. Architect: separate replay API; data engineer: completion timestamps only; quant engineer: future perturbation test; QA: deterministic ordering and invalid inputs; DevOps: locked CI unchanged. Manager: CI required, M2 remains open. Uploaded specifications unavailable in file search; repository design and explicit requirements used. No test execution claimed yet.
+
+## M2 CI correction — 2026-12-16
+
+PR #7 run 49674974409, job 153008839101: Python 3.12.16, lock freshness and locked sync passed; Ruff failed B010 and B023 in test_replay.py. Format, mypy, pytest and doctor skipped. Corrected frozen-field assignment test and bound loop quantity in callback (c4501d2). No runtime, dependency or gate changes. Architect/data/quant review: timing and replay contracts unchanged; QA retains assertions; DevOps requires replacement locked CI. Manager: no merge until verified; M2 remains open.
