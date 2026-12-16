@@ -24,7 +24,7 @@ def test_replay_order_and_expiry() -> None:
     assert fill.decision_sequence == 0
     assert result.expired == result.events[-1]
     with pytest.raises(FrozenInstanceError):
-        setattr(fill, "price", 0)
+        fill.price = 0
 
 
 def test_future_perturbation_and_no_action() -> None:
@@ -61,4 +61,4 @@ def test_reject_invalid_input() -> None:
         replay(reversed(bars), lambda history: None)
     for quantity in (0.0, float("nan"), float("inf")):
         with pytest.raises(ValueError, match="quantity"):
-            replay(bars, lambda history: quantity)
+            replay(bars, lambda history, quantity=quantity: quantity)
