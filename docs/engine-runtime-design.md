@@ -112,3 +112,31 @@ flowchart TD
 ```
 
 Sequence IDs break equal reporting-time ties: fill before decision. The full open-event feed and accounting remain planned.
+
+
+## M2 explicit-time feed
+
+Submitted implementation: `TimedBar` carries caller-supplied UTC `opened_at` and completed `Bar`. Reject overlapping or out-of-order intervals before strategy calls. `OpenEvent` exposes timestamp, index and open price; `CloseEvent` exposes timestamp, index and completed bar. Sort by timestamp, open before close, then index. The iteration is the simulation clock. A single pending signed quantity fills at the first opening strictly after its decision; a shared boundary cannot prove a later execution opportunity. Strategy receives completed history only and is skipped while an intent is pending. Final pending intent expires; no closing transaction is invented.
+
+```mermaid
+sequenceDiagram
+ participant Q as Ordered feed
+ participant E as Replay clock
+ participant S as Strategy
+ Q->>E: OpenEvent (price only)
+ opt Pending intent strictly earlier
+ E->>E: Record fill at opening time
+ end
+ Q->>E: CloseEvent (completed OHLC)
+ alt Pending intent exists
+ E->>E: Append history, skip callback
+ else No pending intent
+ E->>S: Completed history tuple
+ S-->>E: Signed quantity or none
+ E->>E: Validate and record decision
+ end
+ Q-->>E: End of feed
+ E->>E: Return immutable results and expiry
+```
+
+M2 increment pending CI. This is not a cost or ledger model; the legacy completed-bar API is separate.

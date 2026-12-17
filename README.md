@@ -5,7 +5,7 @@
 [Start here](docs/index.md) · [Architecture](docs/architecture.md) · [Runtime walkthrough](docs/runtime-execution.md) · [Roadmap](ROADMAP.md) · [CI results](https://github.com/SatenderKumar3024/quant-backtest-engine/actions)
 
 > [!IMPORTANT]
-> Current status: **M1 accepted; M2 causal replay in development**, version `0.1.0.dev0`. The CLI and diagnostics work. Synthetic bar generation is available as a Python API in this increment. CSV ingestion is implemented; Managed Parquet persistence is accepted. Strategy simulation, execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
+> Current status: **M1 accepted; M2 causal replay in development**, version `0.1.0.dev0`. The CLI and diagnostics work. Synthetic bar generation is available as a Python API in this increment. CSV ingestion is implemented; Managed Parquet persistence is accepted. A causal replay API with caller-supplied opening timestamps is submitted for verification. Cost-aware execution, portfolio accounting and statistical validation remain planned. This is not a live trading bot or a released backtesting engine.
 
 
 ## Visual navigation — click to explore
@@ -106,7 +106,7 @@ The CLI does not read prices, generate signals or place orders. It returns packa
 |---|---|---|
 | M0 | CLI, packaging, diagnostics, CI | Accepted |
 | M1 | Data schemas, synthetic data, ingestion | Accepted; main CI 49664783391 passed |
-| M2 | Event engine and causal timing | Initial replay API submitted; CI pending |
+| M2 | Event engine and causal timing | Explicit timed replay submitted; CI pending |
 | M3 | Execution, accounting and risk | Planned |
 | M4 | Benchmark and trading strategies | Planned |
 | M5 | Walk-forward, purging, CPCV, DSR, PBO | Planned |
@@ -562,3 +562,8 @@ DuckDB-backed local Parquet read/write, strict typed schema and source-byte iden
 ## M2 initial causal replay
 
 See [replay contract](docs/engine-runtime-design.md#m2-initial-replay-api) for the submitted offline API. No accounting, costs or live execution. CI pending.
+
+
+## Explicit-time replay (M2 increment)
+
+`event_feed.TimedBar` requires a supplied UTC open time and a completed `Bar`. `market_events` orders opens before closes at equal timestamps; `replay_timed` fills only at a strictly later open. The original `replay` API remains a completion-time observation model. See [timed runtime](docs/engine-runtime-design.md#m2-explicit-time-feed). New CI pending.

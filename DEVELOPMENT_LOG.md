@@ -67,3 +67,8 @@ PR run 49684582603 (job 153042464253) and push run 49684574721 failed on b0d524e
 ## M2 replay verification — 2026-12-16
 
 Feature a952e9c391a6614708723f83e38ceea3a7589160 passed PR CI 49694350858 and push CI 49694343762. Job 153075733507 confirms Python 3.12.16, lock freshness, locked sync, Ruff lint/format, mypy (7 source files), 35 tests passed in 1.67 s, 95.12% package coverage (85% gate), replay.py 100% line coverage, and doctor success. Main 4b8e5e0 CI 49664783391 remains green. Architect: replay foundation verified; data engineer: explicit opening timestamps remain open; quant engineer: next-bar price semantics retained; QA: coverage is not proof of complete causal correctness; DevOps: locked checks passed. Manager: M2 remains open pending explicit open-time feed and further acceptance; no merge or M3 in this increment. Uploaded specifications unavailable in conversation file search. Documentation-only evidence update; its own CI is not yet verified.
+
+
+## 2026-12-17 — M2 explicit opening-time feed
+
+Observed push and PR CI 49711456098 / 49711461932 successful for `a699ffa`; main `4b8e5e0` remains accepted M1. Added `event_feed.py` and temporal invariant tests on existing PR #7. Chose conservative strictly later opening eligibility, open-before-close tie ordering, one pending intent (skip callback while pending), and no inferred open times. Legacy replay preserved. Fresh CI pending. No new dependency or lockfile change. Source requirements consulted: master phase 03 and architecture runtime/event lifecycle sections. No live operations.

@@ -24,3 +24,8 @@ M1b main CI 49154253978 passed. M1c branch introduces Parquet read/write; genuin
 2026-12-16: lineage CI 49628768042 and 49628755909 succeeded. Enforce 85% package line coverage in locked CI before M1 merge. M2 remains gated.
 
 2026-12-16: M1 merged at 4b8e5e0; post-merge CI 49664783391 succeeded. M2 initial replay submitted; no M3 acceptance.
+
+
+## M2 explicit-time increment — submitted, verification pending
+
+M1 was merged at `4b8e5e0` and post-merge CI 49664783391 passed. M2 adds a validated single-instrument event feed, explicit UTC opening times, open-before-close ties and strictly later opening eligibility. Legacy completed-bar replay remains available. Acceptance requires exact-head locked CI, review of causal invariants and remaining shared event contracts; M3 remains gated.
