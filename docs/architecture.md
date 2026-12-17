@@ -133,3 +133,24 @@ Offline Python API only; no provider connection or simulation.
 ## M1c branch increment (pending CI)
 
 `src/quant_backtest/parquet.py` uses DuckDB for strict typed local Parquet input and non-overwriting output. `tests/unit/test_parquet.py` adds round-trip and rejection tests. CSV main CI 49154253978 passed. Parquet tests and provenance persistence remain open.
+
+## M2 initial implementation boundary
+
+The submitted `replay.py` API consumes validated completed bars and emits immutable hypothetical decision/fill records. See [actual submitted flow](engine-runtime-design.md#m2-initial-replay-api). Explicit open timestamps, risk, accounting and statistical validation remain planned. CI pending.
+
+
+## M2 explicit-time component (submitted)
+
+```mermaid
+flowchart LR
+ A[TimedBar inputs] --> V{Validate intervals}
+ V -->|Invalid| X[Reject before callback]
+ V -->|Valid| Q[Ordered market events]
+ Q --> E[Timed replay clock]
+ E -->|Completed prefix| S[Strategy]
+ S --> P[Pending decision]
+ P -->|Strictly later open| F[Hypothetical fill]
+ E --> R[Immutable result and expiry]
+```
+
+See [timed runtime](engine-runtime-design.md#m2-explicit-time-feed). Risk, accounting, signal/target separation and portfolio events remain planned.

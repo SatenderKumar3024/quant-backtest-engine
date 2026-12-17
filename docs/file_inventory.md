@@ -63,3 +63,17 @@ M1c lineage increment: `parquet.py` adds `StoredDataset`, `load_stored_parquet`,
 ## M1 acceptance controls
 
 CI workflow now requires at least 85% package line coverage via pytest-cov; failure blocks acceptance. Previous lineage CI 49628768042 passed; revised gate requires fresh CI.
+
+## M2 initial replay (CI pending)
+
+`src/quant_backtest/replay.py`: immutable decision/fill records, validated ordered bars, prefix-only strategy callback, next-bar open price and expiry. `tests/unit/test_replay.py`: deterministic replay, future perturbation, invalid input and immutability. No ledger or cost model. M1 accepted by main CI 49664783391.
+
+
+## M2 explicit-time feed (submitted)
+
+| File | Responsibility | Failure |
+|---|---|---|
+| [event_feed.py](../src/quant_backtest/event_feed.py) | Validate caller-supplied opening intervals, sort immutable market events, replay causal decisions and fills | Invalid UTC, overlap, quantity |
+| [test_event_feed.py](../tests/unit/test_event_feed.py) | Tie order, gap, expiry, rejection and seeded prefix invariants | CI failure |
+
+Existing replay API retains observation timestamps. No portfolio mutation. New CI pending.

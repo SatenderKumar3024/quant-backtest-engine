@@ -90,3 +90,53 @@ Acceptance: perturb holdout data and verify selected settings remain identical; 
 | Research evaluation | M5–M6 | Holdout isolation, statistical references and artifact traceability |
 
 These are proposed requirements, not new Python APIs. Existing [CLI source](../src/quant_backtest/cli.py) still reports simulation unavailable. See [roadmap](../ROADMAP.md) and [quality audit](quality-audit.md) for implementation gates.
+
+## M2 initial replay API
+
+Submitted implementation, CI pending. Completion timestamps do not establish open timestamps; fills use the next bar open price but are reported at its completion. Strategy receives only an immutable completed-bar prefix. No portfolio state or execution costs yet.
+
+```mermaid
+flowchart TD
+    A[Ordered completed bars] --> B{Valid chronology}
+    B -->|No| X[Reject replay]
+    B -->|Yes| C[Next bar]
+    C --> D[Record prior pending fill at open price]
+    D --> E[Expose completed prefix]
+    E --> F[Strategy callback]
+    F --> G{Finite nonzero quantity or none}
+    G -->|Invalid| X
+    G -->|Valid| H[Record decision if present]
+    H --> I{More bars}
+    I -->|Yes| C
+    I -->|No| J[Return immutable events and expired decision]
+```
+
+Sequence IDs break equal reporting-time ties: fill before decision. The full open-event feed and accounting remain planned.
+
+
+## M2 explicit-time feed
+
+Submitted implementation: `TimedBar` carries caller-supplied UTC `opened_at` and completed `Bar`. Reject overlapping or out-of-order intervals before strategy calls. `OpenEvent` exposes timestamp, index and open price; `CloseEvent` exposes timestamp, index and completed bar. Sort by timestamp, open before close, then index. The iteration is the simulation clock. A single pending signed quantity fills at the first opening strictly after its decision; a shared boundary cannot prove a later execution opportunity. Strategy receives completed history only and is skipped while an intent is pending. Final pending intent expires; no closing transaction is invented.
+
+```mermaid
+sequenceDiagram
+ participant Q as Ordered feed
+ participant E as Replay clock
+ participant S as Strategy
+ Q->>E: OpenEvent (price only)
+ opt Pending intent strictly earlier
+ E->>E: Record fill at opening time
+ end
+ Q->>E: CloseEvent (completed OHLC)
+ alt Pending intent exists
+ E->>E: Append history, skip callback
+ else No pending intent
+ E->>S: Completed history tuple
+ S-->>E: Signed quantity or none
+ E->>E: Validate and record decision
+ end
+ Q-->>E: End of feed
+ E->>E: Return immutable results and expiry
+```
+
+M2 increment pending CI. This is not a cost or ledger model; the legacy completed-bar API is separate.
